@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tlecuilli Creaciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, hecho a mano, cercano; precios claros.
+   IDEA: una etiqueta de costura: bordes pespunteados, como hilo sobre loneta.
+   PICTURE: collage de las fotos reales de sus monederos sobre un campo de lino, con su logotipo.
+   COLOUR and TYPE: los de su marca: lino, verde olivo, café tierra y fuego terracota; Cormorant Garamond + Nunito Sans.
+   LAYOUT: portada, productos con precios, catálogo de parches, costalito, armador de pedido, contacto. */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f1,#1a1712);--ink:light-dark(#3b2d22,#f1ebe1);--soft:light-dark(#6a5a4c,#c8bcad);
+--lav:light-dark(#e3dccf,#2f2a21);--lav2:light-dark(#efeae0,#24201a);--acc:#c8642a;--acc2:light-dark(#a24f1d,#e99b63);
+--olive:light-dark(#66704a,#4f5839);--card:light-dark(#ffffff,#221e18);--line:light-dark(#a9a17f,#5c5640)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.stitch{border:2px dashed var(--line);border-radius:22px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--lav)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo img{width:38px;height:38px;border-radius:50%}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;white-space:nowrap;font-size:15px}
+nav .links a:hover{background:var(--lav2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:800 16px "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+/* portada */
+.hero{background:var(--lav)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .tag{display:inline-block;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;background:var(--card);margin-bottom:16px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.collage{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(340px,42vw,500px)}
+.collage figure{margin:0;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 14px 30px -14px #2b1a3a88}
+.collage figure:first-child{grid-row:span 2}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage figcaption{position:absolute;left:10px;bottom:10px;background:var(--card);color:var(--ink);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+/* productos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:26px}
+.prod{background:var(--card);padding:14px;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--lav2);display:grid;place-items:center;color:var(--soft);font-weight:600;text-align:center;padding:0}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod h3{margin-top:14px}
+.price{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:30px;color:var(--acc2);white-space:nowrap}
+.prod ul{margin:6px 0 14px;padding-left:18px;color:var(--soft);font-size:15px}
+.prod .btn{margin-top:auto;min-height:44px}
+.soon{font-size:13px;font-weight:800;background:var(--lav);padding:3px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+/* parches */
+.patches{background:var(--lav2)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:24px}
+.patch{background:var(--card);border:0;border-radius:18px;padding:8px;cursor:pointer;text-align:center;font:600 14px "Nunito Sans",sans-serif;color:var(--ink);transition:transform .2s}
+.patch img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:6px}
+.patch:hover{transform:translateY(-3px)}
+.patch[aria-pressed=true]{outline:3px solid var(--acc)}
+/* costalito */
+.cost .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.chip{padding:7px 14px;border-radius:999px;background:var(--lav2);font-weight:600;font-size:15px}
+.bag{background:var(--card);padding:clamp(18px,3vw,30px)}
+.bag svg{width:100%;height:auto;max-height:260px}
+.prices{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin-top:16px;font-size:17px}
+.prices b{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--acc2);text-align:right}
+/* pedido */
+.order{background:var(--olive);color:#fff}
+.order .lead{color:#f3efe4}.wa{background:#1f8f4e;color:#fff}.hlogo{width:84px;height:84px;border-radius:50%;margin-bottom:14px;box-shadow:0 8px 20px -10px #3b2d2288}
+.tall{background:var(--lav2)}.tall .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}.tall ul{margin:0;padding-left:20px}@media(max-width:820px){.tall .wrap{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);margin-top:24px}
+.panel{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,28px)}
+label,.lbl{display:block;font-weight:800;margin:14px 0 6px}
+select,input[type=number],input[type=text],textarea{width:100%;min-height:46px;font:16px "Nunito Sans",sans-serif;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{margin:0;font-weight:600;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--lav2);cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--acc)}
+.hide{display:none!important}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+.total{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(40px,5vw,58px);line-height:1;color:var(--acc2)}
+.sum{white-space:pre-wrap;background:var(--lav2);border-radius:14px;padding:14px;font-size:15px;margin:16px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.ok{font-weight:800;color:var(--acc2);min-height:1.5em;margin-top:8px}
+footer{background:var(--lav)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+@media(max-width:820px){.hero .wrap,.cost .wrap,.form{grid-template-columns:minmax(0,1fr)}.collage{height:clamp(300px,80vw,440px)}}
+@media(max-width:600px){nav .links{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.patch{transition:none}}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -8px #0008;transition:transform .2s}
+.fab:hover{transform:scale(1.08)}.fab svg{width:32px;height:32px}
+.fab span{position:absolute;right:70px;white-space:nowrap;background:var(--card);color:var(--ink);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -8px #0006;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab:hover span,.fab:focus-visible span{opacity:1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #25d36699}100%{box-shadow:0 0 0 18px #25d36600}}.fab::after{content:"";position:absolute;inset:0;border-radius:50%;animation:pulse 2.4s infinite}
+@media(prefers-reduced-motion:reduce){.fab::after{animation:none}.fab{transition:none}}
+footer{padding-bottom:100px!important}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio"><img src="img/logo.png" alt="">Tlecuilli</a>
+  <div class="links"><a href="#productos">Productos</a><a href="#parches">Parches</a><a href="#costalito">Costalito</a><a href="#talleres">Talleres</a><a href="#pedido">Pedir</a><a href="#contacto">Contacto</a></div>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+  <div>
+    <img class="hlogo" src="img/logo.png" alt="Logotipo de Tlecuilli">
+    <span class="tag">Cálido · Artesanal · Hecho a mano en Puebla</span>
+    <h1>Monederos, bolsas y costalitos de loneta, cosidos uno por uno</h1>
+    <p class="lead">Piezas de loneta resistente con parches bordados que tú eliges. Cada modelo se arma a tu gusto: escoge el producto, el parche y te lo preparamos.</p>
+    <div class="cta"><a class="btn" href="#pedido">Armar mi pedido</a><a class="btn ghost" href="#parches">Ver parches</a></div>
+  </div>
+  <div class="collage">
+    <figure><img src="img/monedero-rana.jpg" alt="Monedero redondo de loneta con parche bordado de rana en taza y lavanda"><figcaption>Monedero redondo · $60</figcaption></figure>
+    <figure><img src="img/monedero-camara.jpg" alt="Monedero de loneta rosa con parche de cámara verde con flores"><figcaption>Cuadrado · $75</figcaption></figure>
+    <figure><img src="img/monedero-hongo.jpg" alt="Monedero redondo con parche de hongo rojo con orejas de gato"></figure>
+  </div>
+</div></header>
+
+<section class="band" id="productos"><div class="wrap">
+  <h2>Productos y precios</h2>
+  <p class="lead">Todos los precios están en pesos mexicanos. En bolsas hay precio especial por volumen.</p>
+  <div class="grid" id="prodGrid"></div>
+  <p class="note">El bordado personalizado se ofrece como extra en cualquier medida; su precio se cotiza según el diseño.</p>
+  <div class="stitch" style="margin-top:26px;padding:clamp(18px,3vw,28px);background:var(--card)">
+    <h3>También cosemos a la medida</h3>
+    <p>Creamos lo que necesites. Pregunta por cualquiera de estos trabajos y te cotizamos:</p>
+    <div class="chips"><span class="chip">Scrunchies</span><span class="chip">Fundas de almohada</span><span class="chip">Vestidos y camiseros de dama</span><span class="chip">Bolsas bordadas para eventos</span><span class="chip">Pedidos especiales</span></div>
+    <a class="btn wa" href="https://wa.me/522211891074?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20a%20la%20medida.">Cotizar por WhatsApp</a>
+  </div>
+</div></section>
+
+<section class="band patches" id="parches"><div class="wrap">
+  <h2>Elige tu parche</h2>
+  <p class="lead">Estos son los diseños disponibles. Toca uno para agregarlo a tu pedido. Los diseños cambian según existencias.</p>
+  <div class="pgrid" id="pGrid"></div>
+</div></section>
+
+<section class="band cost" id="costalito"><div class="wrap">
+  <div>
+    <h2>Costalito terapéutico</h2>
+    <p class="lead">Elaborado con loneta resistente y semillas que retienen el calor. Se arma de acuerdo con tus necesidades y gustos.</p>
+    <span class="lbl">Flores (elige 1 o 2)</span>
+    <div class="chips"><span class="chip">Lavanda</span><span class="chip">Romero</span><span class="chip">Caléndula</span><span class="chip">Árnica</span></div>
+    <span class="lbl">Esencia (elige 1)</span>
+    <div class="chips"><span class="chip">Pachuli</span><span class="chip">Lavanda</span><span class="chip">Eternity</span><span class="chip">Flor de azahar</span></div>
+    <a class="btn" href="#pedido" data-pick="costalito">Pedir mi costalito</a>
+  </div>
+  <div class="bag stitch">
+    <svg viewBox="0 0 400 240" role="img" aria-label="Ilustración de un costalito de loneta con flores">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecdf"/><stop offset="1" stop-color="#ddcdb6"/></linearGradient></defs>
+      <ellipse cx="200" cy="214" rx="150" ry="14" fill="#2b1a3a" opacity=".15"/>
+      <rect x="60" y="50" width="280" height="160" rx="40" fill="url(#g)"/>
+      <rect x="74" y="64" width="252" height="132" rx="30" fill="none" stroke="#b8600c" stroke-width="3" stroke-dasharray="8 7"/>
+      <g id="fl"><circle r="9" fill="#c8642a"/><circle r="4" fill="#7a3d06"/></g>
+      <use href="#fl" x="150" y="118"/><use href="#fl" x="250" y="140"/><use href="#fl" x="205" y="98"/>
+      <g stroke="#7d5bb0" stroke-width="7" stroke-linecap="round"><path d="M120 160v-30M128 162v-34M136 160v-28"/></g>
+      <g stroke="#4f8a3a" stroke-width="4" stroke-linecap="round"><path d="M270 100l16 26M282 96l8 30"/></g>
+      <path d="M200 20c10 14 18 18 18 30a18 18 0 0 1-36 0c0-8 6-12 9-16 0 6 3 8 5 9 0-10 2-16 4-23z" fill="#c8642a"/>
+    </svg>
+    <div class="prices"><span>Costalito</span><b>$120</b><span>Costalito con funda de algodón</span><b>$200</b></div>
+  </div>
+</div></section>
+
+<section class="band tall" id="talleres"><div class="wrap">
+  <div>
+    <h2>Talleres y experiencias en comunidad</h2>
+    <p class="lead">Además de sus piezas, Tlecuilli organiza tardes de convivencia para crear algo con tus propias manos, platicar y compartir un café.</p>
+    <p>Las fechas, sedes y precios de cada taller se anuncian en <a href="https://www.instagram.com/tlecuilli_creaciones/">Instagram</a> y <a href="https://www.facebook.com/p/Tlecuilli-Creaciones-61589163009603/">Facebook</a>. Escríbenos para enterarte del próximo.</p>
+    <div class="row"><a class="btn wa" href="https://wa.me/522211891074?text=Hola%2C%20quiero%20informes%20del%20pr%C3%B3ximo%20taller%20de%20Tlecuilli.">Pedir informes</a></div>
+  </div>
+  <ul class="stitch" style="padding:22px 22px 22px 40px;background:var(--card)">
+    <li>Pláticas y actividades de temporada</li><li>Pintura y manualidades</li><li>Café y algo hecho por ti para llevar</li>
+  </ul>
+</div></section>
+
+<section class="band order" id="pedido"><div class="wrap">
+  <h2>Arma tu pedido</h2>
+  <p class="lead">Elige tus opciones, revisa el total y envía tu pedido por WhatsApp con un toque.</p>
+  <div class="form">
+    <div class="panel">
+      <label for="fProd">Producto</label>
+      <select id="fProd"></select>
+      <div id="gPatch"><label for="fPatch">Parche</label><select id="fPatch"></select></div>
+      <div id="gApp" class="hide"><span class="lbl">Tipo de bolsa</span><div class="opts">
+        <label><input type="radio" name="app" value="0" checked>Simple</label>
+        <label><input type="radio" name="app" value="1">Con aplicación (parche)</label></div></div>
+      <div id="gEmb" class="hide"><div class="opts" style="margin-top:14px"><label><input type="checkbox" id="fEmb">Agregar bordado (se cotiza)</label></div></div>
+      <div id="gCost" class="hide">
+        <span class="lbl">Flores (máximo 2)</span><div class="opts" id="fFlor"></div>
+        <span class="lbl">Esencia</span><div class="opts" id="fEsen"></div>
+        <div class="opts" style="margin-top:14px"><label><input type="checkbox" id="fFunda">Con funda de algodón</label></div>
+      </div>
+      <label for="fQty">Cantidad</label>
+      <input type="number" id="fQty" min="1" max="200" value="1" inputmode="numeric">
+      <p class="hint" id="tierHint"></p>
+      <label for="fName">Tu nombre</label>
+      <input type="text" id="fName" autocomplete="name" placeholder="Para saber a quién preparar el pedido">
+      <label for="fNote">Notas</label>
+      <textarea id="fNote" placeholder="Colores, fecha en que lo necesitas, etc."></textarea>
+    </div>
+    <div class="panel">
+      <span class="lbl" style="margin-top:0">Total estimado</span>
+      <div class="total" id="tot">$60</div>
+      <p class="hint" id="unit"></p>
+      <div class="sum" id="msg"></div>
+      <div class="row">
+        <a class="btn wa" id="wa" href="https://wa.me/522211891074">Enviar por WhatsApp</a>
+        <button class="btn ghost" id="copy" type="button">Copiar mensaje</button>
+      </div>
+      <p class="ok" id="ok" aria-live="polite"></p>
+      <p class="hint">WhatsApp: <b>221 189 1074</b>. También puedes pegar el mensaje en Instagram, en <b>@tlecuilli_creaciones</b>. El total final se confirma por mensaje.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" id="contacto"><div class="wrap">
+  <div style="display:flex;gap:14px;align-items:center"><img src="img/logo.png" alt="" style="width:64px;height:64px;border-radius:50%"><div><h3>Tlecuilli</h3><p style="margin:0">Cálido · Artesanal · Hecho a mano · Puebla, México</p></div></div>
+  <div class="row"><a class="btn wa" href="https://wa.me/522211891074">WhatsApp 221 189 1074</a><a class="btn ghost" href="https://www.instagram.com/tlecuilli_creaciones/">Instagram @tlecuilli_creaciones</a><a class="btn ghost" href="https://www.facebook.com/p/Tlecuilli-Creaciones-61589163009603/">Facebook Tlecuilli Creaciones</a></div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/522211891074?text=Hola%20Tlecuilli%2C%20quiero%20informaci%C3%B3n%20de%20sus%20productos." aria-label="Escríbenos por WhatsApp"><span>¿Dudas? Escríbenos</span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-2.1c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.8c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.2 10.2 0 0 1-1.6-5.4C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.3S21.8 25.8 16 25.8zm5.8-7.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg></a>
+<script>
+{
+const P=[
+ {id:'monedero',n:'Monedero redondo',p:60,img:'monedero-rana',b:['Loneta resistente con cierre','Parche bordado a elegir'],patch:1},
+ {id:'cuadrado',n:'Monedero cuadrado',p:75,img:'monedero-camara',b:['Loneta con cierre de color','Parche bordado a elegir'],patch:1},
+ {id:'estuche',n:'Estuche para lápices y pinceles',p:100,img:'',b:['Ideal para útiles o maquillaje','Parche bordado a elegir'],patch:1},
+ {id:'bolsa',n:'Bolsa de loneta 35 × 38 cm',p:50,img:'',b:['Simple: $50 · 10 piezas o más: $38 c/u · 15 o más: $35 c/u','Con aplicación de parche: $120'],tiers:[[15,35],[10,38]],app:120},
+ {id:'botella',n:'Bolsa para botella',p:35,img:'',b:['De loneta resistente','10 piezas o más: $28 c/u','Bordado opcional (se cotiza)'],tiers:[[10,28]],emb:1},
+ {id:'costalito',n:'Costalito terapéutico',p:120,img:'',b:['Semillas que retienen el calor','2 flores + 1 esencia','Con funda de algodón: $200'],cost:1},
+ {id:'cosmetiquera',n:'Cosmetiquera',p:null,range:'$80–90',soon:1,img:'',b:['En diseño, muy pronto disponible']}
+];
+const T=[['capibara','Capibara con café'],['rana-detalle','Rana en taza con lavanda'],['hongos-luna','Hongos y fases lunares'],['polilla','Polilla'],['colibri','Colibrí'],['mariposa','Mariposa lila'],['luna-tarot','La Luna (tarot)'],['tlaloc','Tláloc'],['terrario','Terrario con conejo'],['pulpo','Pulpo'],['ovnis','Ovnis arcoíris'],['foco','Foco con hongos'],['hongos-color','Hongos de colores'],['cristales','Frasco de cristales'],['perritos','Frasco de perritos'],['casete','Casete Good Vibes'],['lentejuelas','Óvalo de lentejuelas'],['todo-bien','Everything is fine'],['ganso','Ganso']];
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+n.toLocaleString('es-MX');
+const ph='<span>Foto<br>próximamente</span>';
+$('prodGrid').innerHTML=P.map(x=>`<article class="prod stitch"><div class="ph">${x.img?`<img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy">`:ph}</div><h3>${x.n}${x.soon?'<span class="soon">Próximamente</span>':''}</h3><div class="price">${x.p?(x.id==='bolsa'?'desde ':'')+fmt(x.id==='bolsa'?35:x.p):x.range}</div><ul>${x.b.map(i=>`<li>${i}</li>`).join('')}</ul>${x.soon?'':`<a class="btn" href="#pedido" data-pick="${x.id}">Pedir</a>`}</article>`).join('');
+$('pGrid').innerHTML=T.map(([k,n])=>`<button class="patch" type="button" data-p="${k}" aria-pressed="false"><img src="img/${k}.jpg" alt="Parche bordado: ${n}" loading="lazy">${n}</button>`).join('');
+const sel=P.filter(x=>!x.soon);
+$('fProd').innerHTML=sel.map(x=>`<option value="${x.id}">${x.n}</option>`).join('');
+$('fPatch').innerHTML='<option value="">Lo elijo después</option>'+T.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+const FL=['Lavanda','Romero','Caléndula','Árnica'],ES=['Pachuli','Lavanda','Eternity','Flor de azahar'];
+$('fFlor').innerHTML=FL.map(f=>`<label><input type="checkbox" name="flor" value="${f}">${f}</label>`).join('');
+$('fEsen').innerHTML=ES.map((f,i)=>`<label><input type="radio" name="esen" value="${f}"${i?'':' checked'}>${f}</label>`).join('');
+function calc(){
+ const x=P.find(p=>p.id===$('fProd').value),q=Math.max(1,Math.min(200,parseInt($('fQty').value)||1));
+ const app=x.app&&document.querySelector('[name=app]:checked').value==='1';
+ $('gPatch').classList.toggle('hide',!(x.patch||app));
+ $('gApp').classList.toggle('hide',!x.app);$('gEmb').classList.toggle('hide',!x.emb);$('gCost').classList.toggle('hide',!x.cost);
+ let u=x.p,hint='';
+ if(app)u=x.app;
+ else if(x.tiers){for(const[m,v]of x.tiers)if(q>=m){u=v;break}hint=x.tiers.slice().reverse().map(([m,v])=>`${m}+ piezas: ${fmt(v)} c/u`).join(' · ')}
+ if(x.cost&&$('fFunda').checked)u=200;
+ $('tierHint').textContent=hint;
+ const tot=u*q;$('tot').textContent=fmt(tot);
+ $('unit').textContent=`${q} × ${fmt(u)}${x.emb&&$('fEmb').checked?' · más bordado por cotizar':''}`;
+ const pt=$('fPatch').value,pn=(T.find(t=>t[0]===pt)||[])[1];
+ const fl=[...document.querySelectorAll('[name=flor]:checked')].map(i=>i.value);
+ let m=`Hola, Tlecuilli. Quiero hacer un pedido:\n• Producto: ${x.n}${app?' con aplicación':x.app?' (simple)':''}\n• Cantidad: ${q}`;
+ if(x.patch||app)m+=`\n• Parche: ${pn||'por elegir'}`;
+ if(x.cost)m+=`\n• Flores: ${fl.join(' y ')||'por elegir'}\n• Esencia: ${document.querySelector('[name=esen]:checked').value}\n• Funda de algodón: ${$('fFunda').checked?'sí':'no'}`;
+ if(x.emb&&$('fEmb').checked)m+='\n• Con bordado (por cotizar)';
+ m+=`\n• Total estimado: ${fmt(tot)}`;
+ const nm=$('fName').value.trim(),nt=$('fNote').value.trim();
+ if(nm)m+=`\n• Nombre: ${nm}`;if(nt)m+=`\n• Notas: ${nt}`;
+ $('msg').textContent=m;$('wa').href='https://wa.me/522211891074?text='+encodeURIComponent(m);
+ document.querySelectorAll('.patch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pt));
+}
+document.addEventListener('click',e=>{
+ const pk=e.target.closest('[data-pick]');if(pk){$('fProd').value=pk.dataset.pick;calc()}
+ const pa=e.target.closest('.patch');if(pa){const x=P.find(p=>p.id===$('fProd').value);if(!x.patch&&!x.app)$('fProd').value='monedero';if(x.app)document.querySelector('[name=app][value="1"]').checked=true;$('fPatch').value=pa.dataset.p;calc();$('pedido').scrollIntoView()}
+});
+$('fFlor').addEventListener('change',e=>{const c=document.querySelectorAll('[name=flor]:checked');if(c.length>2)e.target.checked=false;calc()});
+document.querySelectorAll('#pedido input,#pedido select,#pedido textarea').forEach(el=>el.addEventListener('input',calc));
+document.querySelectorAll('#pedido input[type=radio],#pedido input[type=checkbox]').forEach(el=>el.addEventListener('change',calc));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('ok').textContent='Mensaje copiado. Pégalo en WhatsApp o Instagram.'}catch(_){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('ok').textContent='Selecciona y copia el mensaje manualmente.'}});
+calc();
+}
+</script>
+</body>
+</html>
