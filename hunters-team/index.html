@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunters Team | Box, Muay Thai y Kickboxing en San José Xilotzingo, Puebla</title>
+<meta name="description" content="Escuela de artes marciales en San José Xilotzingo, Puebla. Box, Muay Thai y Kickboxing de lunes a viernes, turno matutino y vespertino. Agenda tu clase muestra gratis por WhatsApp.">
+<meta property="og:title" content="Hunters Team | Escuela de Artes Marciales en Puebla">
+<meta property="og:description" content="Box, Muay Thai y Kickboxing. Clase muestra gratis. Av. Los Gavilanes #2229, San José Xilotzingo.">
+<meta property="og:image" content="img/equipo.jpg">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* TIPO: lugar (escuela de artes marciales).
+   IDENTIDAD: negro, rojo y blanco del cartel real; el verde del logo solo como detalle.
+   FOTOS: todas son del perfil de WhatsApp Business del negocio. */
+:root{--bg:#0d0d0f;--bg2:#16161a;--card:#1c1c21;--line:#2c2c33;--ink:#f4f2ef;--soft:#b4b0aa;--red:#e3262b;--red2:#b9161b;--green:#1f8a4c;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:.01em;text-transform:uppercase;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,60px)}
+h3{font-size:26px}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;z-index:60;font-weight:600}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.eyebrow{display:inline-block;color:var(--red);font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase;margin-bottom:14px}
+.soft{color:var(--soft)}
+
+/* Encabezado */
+header{position:sticky;top:0;z-index:30;background:rgba(13,13,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:48px;height:48px;border-radius:50%;background:#fff}
+.brand b{font:400 22px Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase;display:block;line-height:1}
+.brand small{font-size:12px;color:var(--soft);letter-spacing:.04em}
+.links{display:flex;gap:26px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .25s}
+.links a:hover{background-size:100% 2px}
+
+/* Botones: un solo sistema */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;transition:transform .15s,box-shadow .2s,background .2s,color .2s;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(227,38,43,.3)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.pri{background:var(--red);color:#fff}
+.btn.pri:hover{background:#f0353a}
+.btn.sec{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn.sec:hover{background:#fff;color:var(--bg);box-shadow:none}
+.btn svg{width:20px;height:20px;flex:none}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100svh - 72px);display:grid;align-items:center;padding:48px 0 64px;background:
+ linear-gradient(115deg,var(--bg) 0 46%,transparent 46%),radial-gradient(80% 90% at 90% 20%,#2a0d0e 0,var(--bg) 70%);overflow:hidden}
+.hero::before{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:22%;background:var(--red);transform:rotate(-14deg);opacity:.9}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(48px,7.4vw,96px);margin-bottom:22px}
+.hero h1 span{color:var(--red);display:block}
+.disc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.disc span{border:1px solid var(--line);background:var(--bg2);padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.hero .lead{font-size:18px;color:var(--soft);max-width:500px;margin-bottom:30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.shot{position:relative;animation:in .9s cubic-bezier(.2,.7,.2,1) both}
+.frame{border-radius:var(--r);overflow:hidden;border:6px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.55);aspect-ratio:436/318;background:#222}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.frame:hover img{transform:scale(1.03)}
+.seal{position:absolute;left:-30px;bottom:-34px;width:118px;height:118px;border-radius:50%;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.free{position:absolute;right:-12px;top:-20px;background:var(--red);color:#fff;font:400 20px/1.05 Anton,sans-serif;text-transform:uppercase;padding:14px 18px;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.45);text-align:center}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Secciones */
+.band{padding:clamp(64px,9vw,110px) 0}
+.alt{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head p{color:var(--soft);max-width:440px}
+
+/* Visita */
+.visit{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.addr{background:var(--red);border-radius:var(--r);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;color:#fff}
+.addr .big{font:400 clamp(40px,5.4vw,72px)/.98 Anton,sans-serif;text-transform:uppercase}
+.addr .big small{display:block;font:600 18px Inter,sans-serif;text-transform:none;margin-top:12px;opacity:.9}
+.addr .btn.sec{border-color:#fff}
+.addr .btn.sec:hover{color:var(--red2)}
+.hours{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:6px}
+.hours h3{margin-bottom:8px}
+.hrow{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.hrow:last-of-type{border:0}
+.hrow span:last-child{font-weight:600;text-align:right}
+.note{font-size:14px;color:var(--soft);margin-top:auto}
+
+/* Disciplinas */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--red);box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.num{font:400 54px/1 Anton,sans-serif;color:var(--red)}
+.card p{color:var(--soft);flex:1}
+.card a{font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(var(--red),var(--red)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .25s;align-self:flex-start}
+.card a:hover{background-size:100% 2px}
+
+/* Escuela */
+.school{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.feats{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.feats li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.feats svg{flex:none;width:26px;height:26px;color:var(--red);margin-top:1px}
+.feats b{display:block}
+.feats span{color:var(--soft);font-size:15px}
+.mosaic{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:min(560px,70vw)}
+.mosaic .ph{border-radius:var(--r);overflow:hidden;background:#222}
+.mosaic .ph:first-child{grid-row:span 2}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ph:hover img{transform:scale(1.03)}
+
+/* Campeones */
+.trophy{border-radius:var(--r);overflow:hidden;aspect-ratio:1080/174;margin-bottom:22px;background:#222}
+.trophy img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.trophy:hover img{transform:scale(1.02)}
+.champs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.champ{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.champ .ph{width:96px;height:96px;flex:none;border-radius:50%;border:3px solid #fff}
+.champ b{font:400 22px/1.05 Anton,sans-serif;text-transform:uppercase;display:block;margin-bottom:4px}
+.champ span{color:var(--soft);font-size:15px}
+
+/* Promoción */
+.promo{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.gift{border-radius:var(--r);overflow:hidden;border:6px solid #fff;aspect-ratio:1;max-width:440px;background:#222}
+.gift img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gift:hover img{transform:scale(1.03)}
+.promo h2 span{color:var(--red)}
+.promo .lead{font-size:18px;color:var(--soft);margin:18px 0 26px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chips span{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
+.chips svg{width:18px;height:18px;color:var(--red)}
+
+/* Misión */
+.mission{background:var(--red);color:#fff;text-align:center;position:relative;overflow:hidden}
+.mission img.bgwolf{position:absolute;left:-40px;bottom:-40px;width:300px;opacity:.13;pointer-events:none;filter:grayscale(1)}
+.mission blockquote{position:relative;margin:0 auto;max-width:900px;font:400 clamp(32px,4.6vw,58px)/1.08 Anton,sans-serif;text-transform:uppercase;text-wrap:balance}
+.mission p{position:relative;margin-top:22px;font-weight:600;opacity:.9}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.cta .phone{font:400 clamp(40px,5vw,64px)/1 Anton,sans-serif;text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 100%/0 3px no-repeat;transition:background-size .3s;align-self:flex-start}
+.cta .phone:hover{background-size:100% 3px}
+.socials{display:grid;gap:14px}
+.soc{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;text-decoration:none;transition:transform .2s,border-color .2s}
+.soc:hover{transform:translateY(-2px);border-color:var(--red)}
+.soc .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fff}
+.soc .ic svg{width:26px;height:26px}
+.soc b{display:block}
+.soc span{color:var(--soft);font-size:15px;word-break:break-all}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+
+/* WhatsApp flotante + barra móvil */
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.45);transition:transform .2s}
+.fab:hover{transform:translateY(-2px) scale(1.04)}
+.fab svg{width:32px;height:32px}
+.mbar{display:none}
+
+@media (max-width:960px){
+ .links{display:none}
+ .hero .wrap,.school,.promo,.contact,.visit{grid-template-columns:1fr}
+ .hero{background:radial-gradient(90% 60% at 80% 0,#2a0d0e 0,var(--bg) 70%)}
+ .grid3,.champs{grid-template-columns:1fr}
+ .shot{max-width:620px}
+ .gift{max-width:none}
+}
+@media (max-width:640px){
+ .nav .btn{display:none}
+ .acts .btn,.cta .btn,.addr .btn,.promo .btn{width:100%}
+ .seal{width:84px;height:84px;left:-6px;bottom:-26px}
+ .free{right:-4px;font-size:16px;padding:10px 14px}
+ .mosaic{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .mosaic .ph:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:436/318}
+ .mosaic .ph{aspect-ratio:1}
+ .trophy{aspect-ratio:2/1}
+ .fab{display:none}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(13,13,15,.96);border-top:1px solid var(--line)}
+ .mbar .btn{min-height:48px;padding:0 12px;font-size:15px}
+ body{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#inicio" aria-label="Hunters Team, inicio">
+   <img src="img/logo.png" alt="" width="48" height="48">
+   <span><b>Hunters Team</b><small>Escuela de Artes Marciales</small></span>
+  </a>
+  <nav class="links" aria-label="Principal">
+   <a href="#visitanos">Visítanos</a>
+   <a href="#disciplinas">Disciplinas</a>
+   <a href="#escuela">La escuela</a>
+   <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn pri" href="https://wa.me/522215688754?text=Hola%20Hunters%20Team%2C%20quiero%20agendar%20mi%20clase%20muestra%20gratis" target="_blank" rel="noopener">Clase muestra gratis</a>
+ </div>
+</header>
+
+<main id="contenido">
+<!-- HERO -->
+<section class="hero" id="inicio">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">San José Xilotzingo · Puebla</span>
+   <h1>Únete al team <span>Equipo Hunters</span></h1>
+   <div class="disc"><span>Box</span><span>Muay Thai</span><span>Kickboxing</span></div>
+   <p class="lead">Entrena de lunes a viernes, en turno matutino o vespertino, con una escuela que forma deportistas de alto rendimiento. Tu primera clase va por nuestra cuenta.</p>
+   <div class="acts">
+    <a class="btn pri" href="https://wa.me/522215688754?text=Hola%20Hunters%20Team%2C%20quiero%20agendar%20mi%20clase%20muestra%20gratis" target="_blank" rel="noopener">
+     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+     Agendar clase muestra</a>
+    <a class="btn sec" href="#visitanos">Cómo llegar</a>
+   </div>
+  </div>
+  <div class="shot">
+   <div class="frame"><img src="img/equipo.jpg" alt="Alumnos de Hunters Team posando con sus cinturones de campeonato en el tatami" width="436" height="318"></div>
+   <img class="seal" src="img/logo.png" alt="" width="118" height="118">
+   <div class="free">Clase muestra<br>gratis</div>
+  </div>
+ </div>
+</section>
+
+<!-- VISÍTANOS -->
+<section class="band alt" id="visitanos">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="eyebrow">Visítanos</span><h2>Te esperamos en el gym</h2></div>
+   <p>Llega a tu clase muestra con ropa cómoda y agua. Nosotros ponemos el resto.</p>
+  </div>
+  <div class="visit">
+   <div class="addr">
+    <div class="big">Av. Los Gavilanes #2229<small>San José Xilotzingo, Puebla</small></div>
+    <div class="acts">
+     <a class="btn sec" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Los+Gavilanes+2229,+San+Jos%C3%A9+Xilotzingo,+Puebla" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Abrir en Google Maps</a>
+    </div>
+   </div>
+   <div class="hours">
+    <h3>Horario</h3>
+    <div class="hrow"><span>Clases de lunes a viernes</span><span>Matutino y vespertino</span></div>
+    <div class="hrow"><span>Atención por WhatsApp</span><span>9:00 a. m. – 10:00 p. m.</span></div>
+    <div class="hrow"><span>Modalidad</span><span>Grupales y mixtas</span></div>
+    <p class="note">Pregunta por WhatsApp el horario exacto de cada grupo.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DISCIPLINAS -->
+<section class="band" id="disciplinas">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="eyebrow">Disciplinas</span><h2>Tres formas de pelear</h2></div>
+   <p>Escoge la que más te llame; puedes probarla en tu clase muestra antes de inscribirte.</p>
+  </div>
+  <div class="grid3">
+   <article class="card">
+    <span class="num">01</span><h3>Box</h3>
+    <p>Golpeo con puños, trabajo de piernas, guardia y defensa. La base para cualquier deporte de combate.</p>
+    <a href="https://wa.me/522215688754?text=Hola%2C%20me%20interesan%20las%20clases%20de%20Box" target="_blank" rel="noopener">Preguntar por Box</a>
+   </article>
+   <article class="card">
+    <span class="num">02</span><h3>Muay Thai</h3>
+    <p>El arte de las ocho armas: puños, codos, rodillas y patadas, más el trabajo de clinch.</p>
+    <a href="https://wa.me/522215688754?text=Hola%2C%20me%20interesan%20las%20clases%20de%20Muay%20Thai" target="_blank" rel="noopener">Preguntar por Muay Thai</a>
+   </article>
+   <article class="card">
+    <span class="num">03</span><h3>Kickboxing</h3>
+    <p>Combina golpes de box con patadas. Mejora tu condición, coordinación y confianza.</p>
+    <a href="https://wa.me/522215688754?text=Hola%2C%20me%20interesan%20las%20clases%20de%20Kickboxing" target="_blank" rel="noopener">Preguntar por Kickboxing</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- LA ESCUELA -->
+<section class="band alt" id="escuela">
+ <div class="wrap school">
+  <div>
+   <span class="eyebrow">La escuela</span>
+   <h2>Más que un gimnasio</h2>
+   <ul class="feats">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg><div><b>Clases grupales y mixtas</b><span>Hombres y mujeres entrenan juntos, cada quien a su nivel.</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg><div><b>Acondicionamiento físico</b><span>Fuerza, resistencia y condición para rendir en el ring.</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><div><b>Campeonatos y torneos</b><span>Si quieres competir, te preparamos para subir al ring.</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 16l20-8-4 12-6-4-4 4v-6l10-6"/></svg><div><b>Eventos, viajes y seminarios</b><span>Salidas con el equipo para aprender y competir fuera de casa.</span></div></li>
+   </ul>
+  </div>
+  <div class="mosaic">
+   <div class="ph"><img src="img/mural.jpg" alt="Mural de lobo pintado en la pared del gimnasio Hunters Team" loading="lazy"></div>
+   <div class="ph"><img src="img/c2.jpg" alt="Entrenamiento de golpeo con manoplas" loading="lazy"></div>
+   <div class="ph"><img src="img/c1.jpg" alt="Cinturones de campeonato ganados por el equipo" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<!-- CAMPEONES -->
+<section class="band" id="campeones">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="eyebrow">Resultados</span><h2>La pared habla por nosotros</h2></div>
+   <p>Cada cinturón colgado en el gym lo ganó un alumno de la escuela.</p>
+  </div>
+  <div class="trophy"><img src="img/cinturones.jpg" alt="Pared del gimnasio con decenas de cinturones de campeonato sobre el mural de Hunters" loading="lazy"></div>
+  <div class="champs">
+   <div class="champ"><div class="ph"><img src="img/c0.jpg" alt="Alumna de Hunters Team con su cinturón de campeona" loading="lazy"></div><div><b>Alumnas campeonas</b><span>El equipo femenil también compite y gana.</span></div></div>
+   <div class="champ"><div class="ph"><img src="img/c1.jpg" alt="Detalle de cinturones de campeonato" loading="lazy"></div><div><b>Torneos</b><span>Participación constante en campeonatos.</span></div></div>
+   <div class="champ"><div class="ph"><img src="img/c2.jpg" alt="Alumno entrenando con su coach" loading="lazy"></div><div><b>Coacheo cercano</b><span>Te corrigen técnica en cada sesión.</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROMOCIÓN -->
+<section class="band alt" id="promocion">
+ <div class="wrap promo">
+  <div class="gift"><img src="img/regalo.jpg" alt="Vendas profesionales y protector bucal que regala Hunters Team"></div>
+  <div>
+   <span class="eyebrow">Promoción</span>
+   <h2>Paga tu mensualidad y <span>te regalamos tu equipo</span></h2>
+   <p class="lead">Al pagar tu mensualidad te llevas de regalo un par de vendas profesionales y un protector bucal para empezar a entrenar bien protegido.</p>
+   <div class="chips">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Vendas profesionales</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Protector bucal</span>
+   </div>
+   <a class="btn pri" href="https://wa.me/522215688754?text=Hola%2C%20quiero%20informes%20de%20la%20mensualidad%20y%20la%20promoci%C3%B3n" target="_blank" rel="noopener">Pedir informes de mensualidad</a>
+  </div>
+ </div>
+</section>
+
+<!-- MISIÓN -->
+<section class="band mission">
+ <img class="bgwolf" src="img/logo.png" alt="">
+ <div class="wrap">
+  <blockquote>Forjamos deportistas de alto rendimiento, con disciplina, en cuerpo, alma y espíritu.</blockquote>
+  <p>— Hunters Team</p>
+ </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="band" id="contacto">
+ <div class="wrap">
+  <div class="head"><div><span class="eyebrow">Contacto</span><h2>Tu primera clase es gratis</h2></div></div>
+  <div class="contact">
+   <div class="cta">
+    <p class="soft">Llámanos o mándanos WhatsApp para apartar tu lugar:</p>
+    <a class="phone" href="tel:+522215688754">221 568 8754</a>
+    <div class="acts">
+     <a class="btn pri" href="https://wa.me/522215688754?text=Hola%20Hunters%20Team%2C%20quiero%20agendar%20mi%20clase%20muestra%20gratis" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+     <a class="btn sec" href="tel:+522215688754">Llamar</a>
+    </div>
+   </div>
+   <div class="socials">
+    <a class="soc" href="https://www.facebook.com/search/top?q=Hunters%20Team%20Puebla" target="_blank" rel="noopener">
+     <span class="ic" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v1.9H8v3.3h2.6V22H14V11.8h2.7l.4-3.3H14Z"/></svg></span>
+     <span><b>Facebook · Hunters Team</b><span>Más de 1,400 me gusta</span></span></a>
+    <a class="soc" href="https://www.instagram.com/huntersteamv/" target="_blank" rel="noopener">
+     <span class="ic" style="background:linear-gradient(45deg,#f9a825,#e4405f 50%,#c13584)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+     <span><b>Instagram</b><span>@huntersteamv</span></span></a>
+    <a class="soc" href="mailto:dashberlin789@gmail.com">
+     <span class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+     <span><b>Correo</b><span>dashberlin789@gmail.com</span></span></a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© Hunters Team · Escuela de Artes Marciales · Av. Los Gavilanes #2229, San José Xilotzingo, Puebla</span>
+  <span>Página de muestra hecha por <a href="https://splua1312-blip.github.io/santiago-cortes/">Negocio Inteligente Puebla</a></span>
+ </div>
+</footer>
+
+<a class="fab" href="https://wa.me/522215688754?text=Hola%20Hunters%20Team%2C%20quiero%20agendar%20mi%20clase%20muestra%20gratis" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+ <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+</a>
+<div class="mbar">
+ <a class="btn sec" href="tel:+522215688754">Llamar</a>
+ <a class="btn pri" href="https://wa.me/522215688754?text=Hola%20Hunters%20Team%2C%20quiero%20agendar%20mi%20clase%20muestra%20gratis" target="_blank" rel="noopener">Clase gratis</a>
+</div>
+</body>
+</html>
