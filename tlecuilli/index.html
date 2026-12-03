@@ -34,7 +34,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);fl
 .logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
 .logo img{width:38px;height:38px;border-radius:50%}
 nav .links{display:flex;gap:4px;overflow-x:auto}
-nav .links a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;white-space:nowrap;font-size:15px}
+nav .links a{flex:none;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;white-space:nowrap;font-size:15px}
 nav .links a:hover{background:var(--lav2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:800 16px "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
@@ -105,6 +105,14 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;
 @keyframes pulse{0%{box-shadow:0 0 0 0 #25d36699}100%{box-shadow:0 0 0 18px #25d36600}}.fab::after{content:"";position:absolute;inset:0;border-radius:50%;animation:pulse 2.4s infinite}
 @media(prefers-reduced-motion:reduce){.fab::after{animation:none}.fab{transition:none}}
 footer{padding-bottom:100px!important}
+.cart{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.cart li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--lav2);border-radius:14px;padding:12px 14px}
+.cart small{display:block;color:var(--soft);font-size:14px}
+.cart .sub{font-weight:800;white-space:nowrap}
+.cart .rm{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.cart .empty{display:block;background:none;border:2px dashed var(--line);color:var(--soft);text-align:center}
+.ctot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:12px}
+.ctot span{font-weight:800}
 </style>
 </head>
 <body>
@@ -187,7 +195,7 @@ footer{padding-bottom:100px!important}
 
 <section class="band order" id="pedido"><div class="wrap">
   <h2>Arma tu pedido</h2>
-  <p class="lead">Elige tus opciones, revisa el total y envía tu pedido por WhatsApp con un toque.</p>
+  <p class="lead">Configura cada producto y agrégalo a tu pedido. Puedes sumar todos los que quieras y enviarlos juntos por WhatsApp.</p>
   <div class="form">
     <div class="panel">
       <label for="fProd">Producto</label>
@@ -205,16 +213,19 @@ footer{padding-bottom:100px!important}
       <label for="fQty">Cantidad</label>
       <input type="number" id="fQty" min="1" max="200" value="1" inputmode="numeric">
       <p class="hint" id="tierHint"></p>
+      <p class="hint" id="unit"></p>
+      <button class="btn" id="add" type="button" style="width:100%;margin-top:16px">Agregar al pedido</button>
+      <p class="ok" id="added" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <span class="lbl" style="margin-top:0">Tu pedido</span>
+      <ul class="cart" id="cart"></ul>
+      <div class="ctot"><span>Total estimado</span><div class="total" id="tot">$0</div></div>
       <label for="fName">Tu nombre</label>
       <input type="text" id="fName" autocomplete="name" placeholder="Para saber a quién preparar el pedido">
       <label for="fNote">Notas</label>
       <textarea id="fNote" placeholder="Colores, fecha en que lo necesitas, etc."></textarea>
-    </div>
-    <div class="panel">
-      <span class="lbl" style="margin-top:0">Total estimado</span>
-      <div class="total" id="tot">$60</div>
-      <p class="hint" id="unit"></p>
-      <div class="sum" id="msg"></div>
+      <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Ver mensaje que se enviará</summary><div class="sum" id="msg"></div></details>
       <div class="row">
         <a class="btn wa" id="wa" href="https://wa.me/522211891074">Enviar por WhatsApp</a>
         <button class="btn ghost" id="copy" type="button">Copiar mensaje</button>
@@ -254,30 +265,57 @@ $('fPatch').innerHTML='<option value="">Lo elijo después</option>'+T.map(([k,n]
 const FL=['Lavanda','Romero','Caléndula','Árnica'],ES=['Pachuli','Lavanda','Eternity','Flor de azahar'];
 $('fFlor').innerHTML=FL.map(f=>`<label><input type="checkbox" name="flor" value="${f}">${f}</label>`).join('');
 $('fEsen').innerHTML=ES.map((f,i)=>`<label><input type="radio" name="esen" value="${f}"${i?'':' checked'}>${f}</label>`).join('');
-function calc(){
- const x=P.find(p=>p.id===$('fProd').value),q=Math.max(1,Math.min(200,parseInt($('fQty').value)||1));
- const app=x.app&&document.querySelector('[name=app]:checked').value==='1';
- $('gPatch').classList.toggle('hide',!(x.patch||app));
- $('gApp').classList.toggle('hide',!x.app);$('gEmb').classList.toggle('hide',!x.emb);$('gCost').classList.toggle('hide',!x.cost);
- let u=x.p,hint='';
- if(app)u=x.app;
- else if(x.tiers){for(const[m,v]of x.tiers)if(q>=m){u=v;break}hint=x.tiers.slice().reverse().map(([m,v])=>`${m}+ piezas: ${fmt(v)} c/u`).join(' · ')}
- if(x.cost&&$('fFunda').checked)u=200;
- $('tierHint').textContent=hint;
- const tot=u*q;$('tot').textContent=fmt(tot);
- $('unit').textContent=`${q} × ${fmt(u)}${x.emb&&$('fEmb').checked?' · más bordado por cotizar':''}`;
- const pt=$('fPatch').value,pn=(T.find(t=>t[0]===pt)||[])[1];
- const fl=[...document.querySelectorAll('[name=flor]:checked')].map(i=>i.value);
- let m=`Hola, Tlecuilli. Quiero hacer un pedido:\n• Producto: ${x.n}${app?' con aplicación':x.app?' (simple)':''}\n• Cantidad: ${q}`;
- if(x.patch||app)m+=`\n• Parche: ${pn||'por elegir'}`;
- if(x.cost)m+=`\n• Flores: ${fl.join(' y ')||'por elegir'}\n• Esencia: ${document.querySelector('[name=esen]:checked').value}\n• Funda de algodón: ${$('fFunda').checked?'sí':'no'}`;
- if(x.emb&&$('fEmb').checked)m+='\n• Con bordado (por cotizar)';
- m+=`\n• Total estimado: ${fmt(tot)}`;
- const nm=$('fName').value.trim(),nt=$('fNote').value.trim();
- if(nm)m+=`\n• Nombre: ${nm}`;if(nt)m+=`\n• Notas: ${nt}`;
- $('msg').textContent=m;$('wa').href='https://wa.me/522211891074?text='+encodeURIComponent(m);
- document.querySelectorAll('.patch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pt));
+let cart=[];
+const prodOf=id=>P.find(p=>p.id===id);
+function current(){
+ const x=prodOf($('fProd').value),q=Math.max(1,Math.min(200,parseInt($('fQty').value)||1));
+ const app=!!x.app&&document.querySelector('[name=app]:checked').value==='1';
+ return {pid:x.id,q,app,emb:!!x.emb&&$('fEmb').checked,patch:(x.patch||app)?$('fPatch').value:'',
+  fl:x.cost?[...document.querySelectorAll('[name=flor]:checked')].map(i=>i.value):[],
+  esen:x.cost?document.querySelector('[name=esen]:checked').value:'',funda:!!x.cost&&$('fFunda').checked};
 }
+function unitOf(l,groupQ){
+ const x=prodOf(l.pid);let u=x.p;
+ if(l.app)u=x.app;else if(x.tiers){for(const[m,v]of x.tiers)if(groupQ>=m){u=v;break}}
+ if(x.cost&&l.funda)u=200;return u;
+}
+function groupQ(list,l){return list.filter(o=>o.pid===l.pid&&!o.app).reduce((a,o)=>a+o.q,0)}
+function desc(l){
+ const x=prodOf(l.pid),pn=(T.find(t=>t[0]===l.patch)||[])[1],d=[];
+ if(x.app)d.push(l.app?'con aplicación':'simple');
+ if(x.patch||l.app)d.push('parche: '+(pn||'por elegir'));
+ if(x.cost){d.push('flores: '+(l.fl.join(' y ')||'por elegir'));d.push('esencia: '+l.esen);d.push(l.funda?'con funda':'sin funda')}
+ if(l.emb)d.push('con bordado (se cotiza)');
+ return d.join(' · ');
+}
+function calc(){
+ const x=prodOf($('fProd').value),l=current();
+ $('gPatch').classList.toggle('hide',!(x.patch||l.app));
+ $('gApp').classList.toggle('hide',!x.app);$('gEmb').classList.toggle('hide',!x.emb);$('gCost').classList.toggle('hide',!x.cost);
+ $('tierHint').textContent=x.tiers&&!l.app?'Precio por volumen: '+x.tiers.slice().reverse().map(([m,v])=>`${m}+ piezas ${fmt(v)} c/u`).join(' · ')+'. Se suma con las piezas iguales de tu pedido.':'';
+ const u=unitOf(l,groupQ(cart.concat(l),l));
+ $('unit').textContent=`Este producto: ${l.q} × ${fmt(u)} = ${fmt(u*l.q)}`;
+ document.querySelectorAll('.patch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===l.patch&&!!l.patch));
+ render();
+}
+function render(){
+ const list=cart.length?cart:[];let tot=0,quote=false;
+ $('cart').innerHTML=list.length?list.map((l,i)=>{const u=unitOf(l,groupQ(list,l)),sub=u*l.q;tot+=sub;if(l.emb)quote=true;
+  return `<li><div><b>${l.q} × ${prodOf(l.pid).n}</b><small>${desc(l)}</small></div><span class="sub">${fmt(sub)}</span><button class="rm" type="button" data-rm="${i}" aria-label="Quitar ${prodOf(l.pid).n}">×</button></li>`}).join('')
+  :'<li class="empty">Aún no agregas productos. Configura uno a la izquierda y toca «Agregar al pedido».</li>';
+ $('tot').textContent=fmt(tot);
+ let m='Hola, Tlecuilli. Quiero hacer un pedido:';
+ list.forEach((l,i)=>{const u=unitOf(l,groupQ(list,l)),d=desc(l);m+=`\n${i+1}. ${l.q} × ${prodOf(l.pid).n}${d?' ('+d+')':''}: ${fmt(u*l.q)}`});
+ if(!list.length)m+='\n(sin productos todavía)';
+ m+=`\nTotal estimado: ${fmt(tot)}${quote?' + bordado por cotizar':''}`;
+ const nm=$('fName').value.trim(),nt=$('fNote').value.trim();
+ if(nm)m+=`\nNombre: ${nm}`;if(nt)m+=`\nNotas: ${nt}`;
+ $('msg').textContent=m;$('wa').href='https://wa.me/522211891074?text='+encodeURIComponent(m);
+ $('wa').setAttribute('aria-disabled',!list.length);$('wa').style.opacity=list.length?'':'.55';
+}
+$('add').addEventListener('click',()=>{const l=current();cart.push(l);$('added').textContent=`Agregado: ${l.q} × ${prodOf(l.pid).n}. Puedes agregar otro.`;$('fQty').value=1;calc()});
+$('cart').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cart.splice(+b.dataset.rm,1);calc()}});
+$('wa').addEventListener('click',e=>{if(!cart.length){e.preventDefault();$('added').textContent='Primero agrega al menos un producto a tu pedido.';$('add').focus()}});
 document.addEventListener('click',e=>{
  const pk=e.target.closest('[data-pick]');if(pk){$('fProd').value=pk.dataset.pick;calc()}
  const pa=e.target.closest('.patch');if(pa){const x=P.find(p=>p.id===$('fProd').value);if(!x.patch&&!x.app)$('fProd').value='monedero';if(x.app)document.querySelector('[name=app][value="1"]').checked=true;$('fPatch').value=pa.dataset.p;calc();$('pedido').scrollIntoView()}
