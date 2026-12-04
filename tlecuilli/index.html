@@ -114,6 +114,10 @@ footer{padding-bottom:100px!important}
 .ctot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:12px}
 .ctot span{font-weight:800}
 .prod .ph.two{grid-template-columns:1.6fr 1fr;gap:6px;background:none}.prod .ph.two img{border-radius:10px}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:6px 0 18px}
+.work figure{margin:0;background:var(--lav2);border-radius:14px;overflow:hidden}
+.work img{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--lav2)}
+.work figcaption{font-size:14px;font-weight:600;padding:8px 10px}
 </style>
 </head>
 <body>
@@ -145,7 +149,13 @@ footer{padding-bottom:100px!important}
   <div class="stitch" style="margin-top:26px;padding:clamp(18px,3vw,28px);background:var(--card)">
     <h3>También cosemos a la medida</h3>
     <p>Creamos lo que necesites. Pregunta por cualquiera de estos trabajos y te cotizamos:</p>
-    <div class="chips"><span class="chip">Scrunchies</span><span class="chip">Fundas de almohada</span><span class="chip">Vestidos y camiseros de dama</span><span class="chip">Bolsas bordadas para eventos</span><span class="chip">Pedidos especiales</span></div>
+    <div class="chips"><span class="chip">Scrunchies</span><span class="chip">Fundas de almohada</span><span class="chip">Vestidos y camiseros de dama</span><span class="chip">Bolsas bordadas para eventos</span><span class="chip">Monederos con estampado</span><span class="chip">Patrones a la medida</span><span class="chip">Pedidos especiales</span></div>
+    <div class="work">
+      <figure><img src="img/vestido.jpg" alt="Vestido camisero de tul con mariposas sobre vestido rosa" loading="lazy"><figcaption>Vestido camisero a la medida</figcaption></figure>
+      <figure><img src="img/patrones.jpg" alt="Trazo de patrón sobre papel con reglas de corte" loading="lazy"><figcaption>Patrones trazados a tu medida</figcaption></figure>
+      <figure><img src="img/monederos-estampados.jpg" alt="Monederos redondos de loneta con estampados de ilustración" loading="lazy"><figcaption>Monederos con estampado</figcaption></figure>
+      <figure><img src="img/monedero-murcielago.jpg" alt="Monedero redondo con estampado de murciélago" loading="lazy"><figcaption>Diseños por encargo</figcaption></figure>
+    </div>
     <a class="btn wa" href="https://wa.me/522211891074?text=Hola%2C%20quiero%20cotizar%20un%20trabajo%20a%20la%20medida.">Cotizar por WhatsApp</a>
   </div>
 </div></section>
@@ -248,17 +258,17 @@ footer{padding-bottom:100px!important}
 const P=[
  {id:'monedero',n:'Monedero redondo',p:60,img:'monedero-rana',b:['Loneta resistente con cierre','Parche bordado a elegir'],patch:1},
  {id:'cuadrado',n:'Monedero cuadrado',p:75,img:'monedero-camara',b:['Loneta con cierre de color','Parche bordado a elegir'],patch:1},
- {id:'estuche',n:'Estuche para lápices y pinceles',p:100,img:'',b:['Ideal para útiles o maquillaje','Parche bordado a elegir'],patch:1},
+ {id:'estuche',n:'Estuche enrollable para lápices y pinceles',p:100,img:'estuche',b:['Loneta con elásticos y cordón para amarrar','Parche bordado a elegir'],patch:1},
  {id:'bolsa',n:'Bolsa de loneta 35 × 38 cm',p:50,img:'bolsa-aplicacion',b:['Simple: $50 · 10 piezas o más: $38 c/u · 15 o más: $35 c/u','Con aplicación de parche: $120'],tiers:[[15,35],[10,38]],app:120},
  {id:'botella',n:'Bolsa para botella',p:35,img:'',b:['De loneta resistente','10 piezas o más: $28 c/u','Bordado opcional (se cotiza)'],tiers:[[10,28]],emb:1},
  {id:'costalito',n:'Costalito terapéutico',p:120,img:'',b:['Semillas que retienen el calor','2 flores + 1 esencia','Con funda de algodón: $200'],cost:1},
- {id:'cosmetiquera',n:'Cosmetiquera',p:null,range:'$80–90',soon:1,img:'',b:['En diseño, muy pronto disponible']}
+ {id:'cosmetiquera',n:'Cosmetiquera',p:null,range:'$80–90',soon:1,img:'cosmetiquera',b:['Loneta con cierre y parche de moño','Precio según tamaño y diseño']}
 ];
 const T=[['capibara','Capibara con café'],['rana-detalle','Rana en taza con lavanda'],['hongos-luna','Hongos y fases lunares'],['polilla','Polilla'],['colibri','Colibrí'],['mariposa','Mariposa lila'],['luna-tarot','La Luna (tarot)'],['tlaloc','Tláloc'],['terrario','Terrario con conejo'],['pulpo','Pulpo'],['ovnis','Ovnis arcoíris'],['foco','Foco con hongos'],['hongos-color','Hongos de colores'],['cristales','Frasco de cristales'],['perritos','Frasco de perritos'],['casete','Casete Good Vibes'],['lentejuelas','Óvalo de lentejuelas'],['todo-bien','Everything is fine'],['ganso','Ganso']];
 const $=id=>document.getElementById(id);
 const fmt=n=>'$'+n.toLocaleString('es-MX');
 const ph='<span>Foto<br>próximamente</span>';
-$('prodGrid').innerHTML=P.map(x=>`<article class="prod stitch"><div class="ph${x.img2?' two':''}">${x.img?`<img src="img/${x.img}.jpg" alt="${x.n}${x.img2?' con aplicación de parches':''}" loading="lazy">`:ph}${x.img2?`<img src="img/${x.img2}.jpg" alt="${x.n} simple" loading="lazy">`:''}</div><h3>${x.n}${x.soon?'<span class="soon">Próximamente</span>':''}</h3><div class="price">${x.p?(x.id==='bolsa'?'desde ':'')+fmt(x.id==='bolsa'?35:x.p):x.range}</div><ul>${x.b.map(i=>`<li>${i}</li>`).join('')}</ul>${x.soon?'':`<a class="btn" href="#pedido" data-pick="${x.id}">Pedir</a>`}</article>`).join('');
+$('prodGrid').innerHTML=P.map(x=>`<article class="prod stitch"><div class="ph${x.img2?' two':''}">${x.img?`<img src="img/${x.img}.jpg" alt="${x.n}${x.img2?' con aplicación de parches':''}" loading="lazy">`:ph}${x.img2?`<img src="img/${x.img2}.jpg" alt="${x.n} simple" loading="lazy">`:''}</div><h3>${x.n}${x.soon?'<span class="soon">Se cotiza</span>':''}</h3><div class="price">${x.p?(x.id==='bolsa'?'desde ':'')+fmt(x.id==='bolsa'?35:x.p):x.range}</div><ul>${x.b.map(i=>`<li>${i}</li>`).join('')}</ul>${x.soon?`<a class="btn wa" href="https://wa.me/522211891074?text=${encodeURIComponent('Hola, Tlecuilli. Quiero cotizar una '+x.n.toLowerCase()+'.')}">Cotizar por WhatsApp</a>`:`<a class="btn" href="#pedido" data-pick="${x.id}">Pedir</a>`}</article>`).join('');
 $('pGrid').innerHTML=T.map(([k,n])=>`<button class="patch" type="button" data-p="${k}" aria-pressed="false"><img src="img/${k}.jpg" alt="Parche bordado: ${n}" loading="lazy">${n}</button>`).join('');
 const sel=P.filter(x=>!x.soon);
 $('fProd').innerHTML=sel.map(x=>`<option value="${x.id}">${x.n}</option>`).join('');
