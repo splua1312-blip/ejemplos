@@ -118,12 +118,17 @@ footer{padding-bottom:100px!important}
 .work figure{margin:0;background:var(--lav2);border-radius:14px;overflow:hidden}
 .work img{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--lav2)}
 .work figcaption{font-size:14px;font-weight:600;padding:8px 10px}
+.gal{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:24px}
+.more{margin:22px 0 0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border-radius:18px;padding:14px}
+.more img{width:100%;max-height:320px;object-fit:contain;border-radius:12px}
+.more figcaption{color:var(--soft)}
+@media(max-width:600px){.more{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#inicio"><img src="img/logo.png" alt="">Tlecuilli</a>
-  <div class="links"><a href="#productos">Productos</a><a href="#parches">Parches</a><a href="#costalito">Costalito</a><a href="#talleres">Talleres</a><a href="#pedido">Pedir</a><a href="#contacto">Contacto</a></div>
+  <div class="links"><a href="#productos">Productos</a><a href="#galeria">Galería</a><a href="#parches">Parches</a><a href="#costalito">Costalito</a><a href="#talleres">Talleres</a><a href="#pedido">Pedir</a><a href="#contacto">Contacto</a></div>
 </div></nav>
 
 <header class="band hero" id="inicio"><div class="wrap">
@@ -160,10 +165,26 @@ footer{padding-bottom:100px!important}
   </div>
 </div></section>
 
+<section class="band" id="galeria"><div class="wrap">
+  <h2>Monederos que ya salieron del taller</h2>
+  <p class="lead">Cada pieza es única. Los hacemos en loneta o en mezclilla, con el parche o estampado que elijas.</p>
+  <div class="work gal">
+    <figure><img src="img/g-estrella.jpg" alt="Monedero de loneta con parche de La Estrella" loading="lazy"><figcaption>La Estrella</figcaption></figure>
+    <figure><img src="img/g-mezclilla.jpg" alt="Monedero de mezclilla con parche de frasco de perritos" loading="lazy"><figcaption>Mezclilla con frasco de perritos</figcaption></figure>
+    <figure><img src="img/g-gato-flores.jpg" alt="Monedero de loneta con gatito con corona de flores y etiqueta escrita a mano" loading="lazy"><figcaption>Gatito con corona de flores</figcaption></figure>
+    <figure><img src="img/g-erizo.jpg" alt="Monedero de loneta con parche de erizo" loading="lazy"><figcaption>Erizo</figcaption></figure>
+    <figure><img src="img/g-gato-libros.jpg" alt="Monedero beige con parche de gato dormido sobre libros" loading="lazy"><figcaption>Gato sobre libros</figcaption></figure>
+    <figure><img src="img/g-pocion.jpg" alt="Monedero de mezclilla con parche de poción" loading="lazy"><figcaption>Poción en mezclilla</figcaption></figure>
+    <figure><img src="img/g-descolonizate.jpg" alt="Monedero redondo con estampado Descolonízate" loading="lazy"><figcaption>Estampado Descolonízate</figcaption></figure>
+    <figure><img src="img/g-empaquetados.jpg" alt="Monederos empaquetados listos para entrega" loading="lazy"><figcaption>Listos para entregar</figcaption></figure>
+  </div>
+</div></section>
+
 <section class="band patches" id="parches"><div class="wrap">
   <h2>Elige tu parche</h2>
   <p class="lead">Estos son los diseños disponibles. Toca uno para agregarlo a tu pedido. Los diseños cambian según existencias.</p>
   <div class="pgrid" id="pGrid"></div>
+  <figure class="more"><img src="img/parches-mas.jpg" alt="Nuevos parches bordados: estrella, gatos, rosa, cámara, erizo y más" loading="lazy"><figcaption><b>Nuevos diseños.</b> Llegan parches nuevos seguido: estrella, gatos, rosa, cámara, erizo y más. Pregunta por existencias al hacer tu pedido.</figcaption></figure>
 </div></section>
 
 <section class="band cost" id="costalito"><div class="wrap">
@@ -177,17 +198,7 @@ footer{padding-bottom:100px!important}
     <a class="btn" href="#pedido" data-pick="costalito">Pedir mi costalito</a>
   </div>
   <div class="bag stitch">
-    <svg viewBox="0 0 400 240" role="img" aria-label="Ilustración de un costalito de loneta con flores">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecdf"/><stop offset="1" stop-color="#ddcdb6"/></linearGradient></defs>
-      <ellipse cx="200" cy="214" rx="150" ry="14" fill="#2b1a3a" opacity=".15"/>
-      <rect x="60" y="50" width="280" height="160" rx="40" fill="url(#g)"/>
-      <rect x="74" y="64" width="252" height="132" rx="30" fill="none" stroke="#b8600c" stroke-width="3" stroke-dasharray="8 7"/>
-      <g id="fl"><circle r="9" fill="#c8642a"/><circle r="4" fill="#7a3d06"/></g>
-      <use href="#fl" x="150" y="118"/><use href="#fl" x="250" y="140"/><use href="#fl" x="205" y="98"/>
-      <g stroke="#7d5bb0" stroke-width="7" stroke-linecap="round"><path d="M120 160v-30M128 162v-34M136 160v-28"/></g>
-      <g stroke="#4f8a3a" stroke-width="4" stroke-linecap="round"><path d="M270 100l16 26M282 96l8 30"/></g>
-      <path d="M200 20c10 14 18 18 18 30a18 18 0 0 1-36 0c0-8 6-12 9-16 0 6 3 8 5 9 0-10 2-16 4-23z" fill="#c8642a"/>
-    </svg>
+    <img src="img/costalito.jpg" alt="Costalito terapéutico de loneta con bordado de rosas, junto a caléndula, lavanda y romero" style="width:100%;border-radius:14px" loading="lazy">
     <div class="prices"><span>Costalito</span><b>$120</b><span>Costalito con funda de algodón</span><b>$200</b></div>
   </div>
 </div></section>
@@ -261,7 +272,8 @@ const P=[
  {id:'estuche',n:'Estuche enrollable para lápices y pinceles',p:100,img:'estuche',b:['Loneta con elásticos y cordón para amarrar','Parche bordado a elegir'],patch:1},
  {id:'bolsa',n:'Bolsa de loneta 35 × 38 cm',p:50,img:'bolsa-aplicacion',b:['Simple: $50 · 10 piezas o más: $38 c/u · 15 o más: $35 c/u','Con aplicación de parche: $120'],tiers:[[15,35],[10,38]],app:120},
  {id:'botella',n:'Bolsa para botella',p:35,img:'',b:['De loneta resistente','10 piezas o más: $28 c/u','Bordado opcional (se cotiza)'],tiers:[[10,28]],emb:1},
- {id:'costalito',n:'Costalito terapéutico',p:120,img:'',b:['Semillas que retienen el calor','2 flores + 1 esencia','Con funda de algodón: $200'],cost:1},
+ {id:'jareta',n:'Bolsa con jareta',p:null,range:'6×8 a 38×38 cm',soon:1,img:'bolsas-jareta',b:['Medidas: 6×8, 10×10, 15×15, 15×20, 20×25, 25×30 y 38×38 cm','Ideal para regalos, recuerdos y empaques']},
+ {id:'costalito',n:'Costalito terapéutico',p:120,img:'costalito',b:['Semillas que retienen el calor','2 flores + 1 esencia','Con funda de algodón: $200'],cost:1},
  {id:'cosmetiquera',n:'Cosmetiquera',p:null,range:'$80–90',soon:1,img:'cosmetiquera',b:['Loneta con cierre y parche de moño','Precio según tamaño y diseño']}
 ];
 const T=[['capibara','Capibara con café'],['rana-detalle','Rana en taza con lavanda'],['hongos-luna','Hongos y fases lunares'],['polilla','Polilla'],['colibri','Colibrí'],['mariposa','Mariposa lila'],['luna-tarot','La Luna (tarot)'],['tlaloc','Tláloc'],['terrario','Terrario con conejo'],['pulpo','Pulpo'],['ovnis','Ovnis arcoíris'],['foco','Foco con hongos'],['hongos-color','Hongos de colores'],['cristales','Frasco de cristales'],['perritos','Frasco de perritos'],['casete','Casete Good Vibes'],['lentejuelas','Óvalo de lentejuelas'],['todo-bien','Everything is fine'],['ganso','Ganso']];
