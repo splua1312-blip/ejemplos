@@ -113,6 +113,7 @@ footer{padding-bottom:100px!important}
 .cart .empty{display:block;background:none;border:2px dashed var(--line);color:var(--soft);text-align:center}
 .ctot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:12px}
 .ctot span{font-weight:800}
+.prod .ph.two{grid-template-columns:1.6fr 1fr;gap:6px;background:none}.prod .ph.two img{border-radius:10px}
 </style>
 </head>
 <body>
@@ -248,7 +249,7 @@ const P=[
  {id:'monedero',n:'Monedero redondo',p:60,img:'monedero-rana',b:['Loneta resistente con cierre','Parche bordado a elegir'],patch:1},
  {id:'cuadrado',n:'Monedero cuadrado',p:75,img:'monedero-camara',b:['Loneta con cierre de color','Parche bordado a elegir'],patch:1},
  {id:'estuche',n:'Estuche para lápices y pinceles',p:100,img:'',b:['Ideal para útiles o maquillaje','Parche bordado a elegir'],patch:1},
- {id:'bolsa',n:'Bolsa de loneta 35 × 38 cm',p:50,img:'',b:['Simple: $50 · 10 piezas o más: $38 c/u · 15 o más: $35 c/u','Con aplicación de parche: $120'],tiers:[[15,35],[10,38]],app:120},
+ {id:'bolsa',n:'Bolsa de loneta 35 × 38 cm',p:50,img:'bolsa-aplicacion',b:['Simple: $50 · 10 piezas o más: $38 c/u · 15 o más: $35 c/u','Con aplicación de parche: $120'],tiers:[[15,35],[10,38]],app:120},
  {id:'botella',n:'Bolsa para botella',p:35,img:'',b:['De loneta resistente','10 piezas o más: $28 c/u','Bordado opcional (se cotiza)'],tiers:[[10,28]],emb:1},
  {id:'costalito',n:'Costalito terapéutico',p:120,img:'',b:['Semillas que retienen el calor','2 flores + 1 esencia','Con funda de algodón: $200'],cost:1},
  {id:'cosmetiquera',n:'Cosmetiquera',p:null,range:'$80–90',soon:1,img:'',b:['En diseño, muy pronto disponible']}
@@ -257,7 +258,7 @@ const T=[['capibara','Capibara con café'],['rana-detalle','Rana en taza con lav
 const $=id=>document.getElementById(id);
 const fmt=n=>'$'+n.toLocaleString('es-MX');
 const ph='<span>Foto<br>próximamente</span>';
-$('prodGrid').innerHTML=P.map(x=>`<article class="prod stitch"><div class="ph">${x.img?`<img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy">`:ph}</div><h3>${x.n}${x.soon?'<span class="soon">Próximamente</span>':''}</h3><div class="price">${x.p?(x.id==='bolsa'?'desde ':'')+fmt(x.id==='bolsa'?35:x.p):x.range}</div><ul>${x.b.map(i=>`<li>${i}</li>`).join('')}</ul>${x.soon?'':`<a class="btn" href="#pedido" data-pick="${x.id}">Pedir</a>`}</article>`).join('');
+$('prodGrid').innerHTML=P.map(x=>`<article class="prod stitch"><div class="ph${x.img2?' two':''}">${x.img?`<img src="img/${x.img}.jpg" alt="${x.n}${x.img2?' con aplicación de parches':''}" loading="lazy">`:ph}${x.img2?`<img src="img/${x.img2}.jpg" alt="${x.n} simple" loading="lazy">`:''}</div><h3>${x.n}${x.soon?'<span class="soon">Próximamente</span>':''}</h3><div class="price">${x.p?(x.id==='bolsa'?'desde ':'')+fmt(x.id==='bolsa'?35:x.p):x.range}</div><ul>${x.b.map(i=>`<li>${i}</li>`).join('')}</ul>${x.soon?'':`<a class="btn" href="#pedido" data-pick="${x.id}">Pedir</a>`}</article>`).join('');
 $('pGrid').innerHTML=T.map(([k,n])=>`<button class="patch" type="button" data-p="${k}" aria-pressed="false"><img src="img/${k}.jpg" alt="Parche bordado: ${n}" loading="lazy">${n}</button>`).join('');
 const sel=P.filter(x=>!x.soon);
 $('fProd').innerHTML=sel.map(x=>`<option value="${x.id}">${x.n}</option>`).join('');
