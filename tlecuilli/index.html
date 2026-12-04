@@ -150,7 +150,7 @@ footer{padding-bottom:100px!important}
 .psoon{font-size:22px;color:var(--soft)}
 .occ,.info,.biz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:24px;text-align:left}
 .oc,.in{background:var(--card);padding:20px}.oc p,.in p{margin:0;color:var(--soft)}
-.in{text-align:center}.in p{margin-inline:auto}.ico{width:40px;height:40px;fill:none;stroke:var(--sage);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.in{text-align:center}.in p{margin-inline:auto}.work figcaption a{color:var(--acc2)}.ico{width:40px;height:40px;fill:none;stroke:var(--sage);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
 .bz{background:var(--card);border-radius:18px;padding:20px;border-top:3px solid var(--rose)}.bz ul{margin:0;padding-left:18px;color:var(--soft)}.bz li{margin:4px 0}
 </style>
 </head>
@@ -180,7 +180,7 @@ footer{padding-bottom:100px!important}
   <svg class="orn" viewBox="0 0 220 22" aria-hidden="true"><line x1="8" y1="11" x2="92" y2="11" stroke="#c2ab88" stroke-width="1"/><circle cx="92" cy="11" r="2" fill="#c2ab88"/><path d="M110 2l2.2 6.8L119 11l-6.8 2.2L110 20l-2.2-6.8L101 11l6.8-2.2z" fill="#b98466"/><circle cx="128" cy="11" r="2" fill="#c2ab88"/><line x1="128" y1="11" x2="212" y2="11" stroke="#c2ab88" stroke-width="1"/></svg>
   <p class="lead">Todos los precios están en pesos mexicanos. En bolsas hay precio especial por volumen.</p>
   <div class="grid" id="prodGrid"></div>
-  <p class="note">El bordado personalizado se ofrece como extra en cualquier medida; su precio se cotiza según el diseño.</p>
+  <p class="note" style="text-align:center"><b>Todas nuestras bolsas se pueden personalizar:</b> elige el material, loneta o manta, y agrega un bordado con el color de hilo que prefieras, en cualquier medida. El bordado se cotiza según el diseño.</p>
   <div class="stitch" style="margin-top:26px;padding:clamp(18px,3vw,28px);background:var(--card)">
     <h3>También cosemos a la medida</h3>
     <p>Creamos lo que necesites. Pregunta por cualquiera de estos trabajos y te cotizamos:</p>
@@ -215,9 +215,9 @@ footer{padding-bottom:100px!important}
   <p class="lead">Monederos personalizados con el logotipo o la ilustración de tu marca, proyecto o evento. Estos son algunos que hemos hecho.</p>
   <div class="work gal">
     <figure><img src="img/c-casa-xtan.jpg" alt="Monedero redondo con el logotipo de Casa Xtán" loading="lazy"><figcaption>Casa Xtán</figcaption></figure>
-    <figure><img src="img/c-lily-rua.jpg" alt="Monedero redondo con el logotipo de Lily Rúa" loading="lazy"><figcaption>Lily Rúa</figcaption></figure>
+    <figure><img src="img/c-lily-rua.jpg" alt="Monedero redondo con el logotipo de Illyria Nómada" loading="lazy"><figcaption>Illyria Nómada</figcaption></figure>
     <figure><img src="img/g-descolonizate.jpg" alt="Monedero redondo con estampado Descolonízate" loading="lazy"><figcaption>Estampado Descolonízate</figcaption></figure>
-    <figure><img src="img/monedero-murcielago.jpg" alt="Monedero redondo con estampado de murciélago" loading="lazy"><figcaption>Murciélago</figcaption></figure>
+    <figure><img src="img/monedero-murcielago.jpg" alt="Monedero redondo con estampado de murciélago" loading="lazy"><figcaption>Murciélago · diseño de <a href="https://www.instagram.com/totec_tattoo/">@totec_tattoo</a></figcaption></figure>
     <figure><img src="img/monederos-estampados.jpg" alt="Monederos redondos con estampados de ilustración" loading="lazy"><figcaption>Serie de estampados</figcaption></figure>
   </div>
   <div class="cbtn"><a class="btn wa" href="https://wa.me/522211891074?text=Hola%2C%20Tlecuilli.%20Quiero%20cotizar%20un%20pedido%20especial.">Cotizar un pedido especial</a></div>
@@ -308,7 +308,11 @@ footer{padding-bottom:100px!important}
       <div id="gApp" class="hide"><span class="lbl">Tipo de bolsa</span><div class="opts">
         <label><input type="radio" name="app" value="0" checked>Simple</label>
         <label><input type="radio" name="app" value="1">Con aplicación (parche)</label></div></div>
-      <div id="gEmb" class="hide"><div class="opts" style="margin-top:14px"><label><input type="checkbox" id="fEmb">Agregar bordado (se cotiza)</label></div></div>
+      <div id="gMat" class="hide"><span class="lbl">Material</span><div class="opts">
+        <label><input type="radio" name="mat" value="loneta" checked>Loneta</label>
+        <label><input type="radio" name="mat" value="manta">Manta</label></div></div>
+      <div id="gEmb" class="hide"><div class="opts" style="margin-top:14px"><label><input type="checkbox" id="fEmb">Agregar bordado (se cotiza)</label></div>
+        <div id="gHilo" class="hide"><label for="fHilo">Color de hilo y texto o diseño del bordado</label><input type="text" id="fHilo" placeholder="Ej. hilo lila, nombre «Ana» o una flor"></div></div>
       <div id="gCost" class="hide">
         <span class="lbl">Flores (máximo 2)</span><div class="opts" id="fFlor"></div>
         <span class="lbl">Esencia</span><div class="opts" id="fEsen"></div>
@@ -352,9 +356,9 @@ const P=[
  {id:'monedero',n:'Monedero redondo',p:60,img:'monedero-rana',b:['Loneta resistente con cierre','Parche bordado a elegir'],patch:1},
  {id:'cuadrado',n:'Monedero cuadrado',p:75,img:'monedero-camara',b:['Loneta con cierre de color','Parche bordado a elegir'],patch:1},
  {id:'estuche',n:'Estuche enrollable para lápices y pinceles',p:100,img:'estuche',b:['Loneta con elásticos y cordón para amarrar','Parche bordado a elegir'],patch:1},
- {id:'bolsa',n:'Bolsa de loneta 35 × 38 cm',p:50,img:'bolsa-aplicacion',b:['Simple: $50 · 10 piezas o más: $38 c/u · 15 o más: $35 c/u','Con aplicación de parche: $120'],tiers:[[15,35],[10,38]],app:120},
- {id:'botella',n:'Bolsa para botella',p:35,img:'',b:['De loneta resistente','10 piezas o más: $28 c/u','Bordado opcional (se cotiza)'],tiers:[[10,28]],emb:1},
- {id:'jareta',n:'Bolsa con jareta',p:null,range:'6×8 a 38×38 cm',soon:1,img:'bolsas-jareta',b:['Medidas: 6×8, 10×10, 15×15, 15×20, 20×25, 25×30 y 38×38 cm','Ideal para regalos, recuerdos y empaques']},
+ {id:'bolsa',n:'Bolsa 35 × 38 cm',p:50,img:'bolsa-aplicacion',b:['Elige material: loneta o manta','Simple: $50 · 10 piezas o más: $38 c/u · 15 o más: $35 c/u','Con aplicación de parche: $120','Bordado en el color de hilo que prefieras (se cotiza)'],tiers:[[15,35],[10,38]],app:120,mat:1,emb:1},
+ {id:'botella',n:'Bolsa para botella',p:35,img:'',b:['Elige material: loneta o manta','10 piezas o más: $28 c/u','Bordado en el color de hilo que prefieras (se cotiza)'],tiers:[[10,28]],emb:1,mat:1},
+ {id:'jareta',n:'Bolsa con jareta',p:null,range:'6×8 a 38×38 cm',soon:1,img:'bolsas-jareta',b:['Medidas: 6×8, 10×10, 15×15, 15×20, 20×25, 25×30 y 38×38 cm','En loneta o manta, con bordado personalizado','Ideal para regalos, recuerdos y empaques']},
  {id:'costalito',n:'Costalito terapéutico',p:120,img:'costalito',b:['Semillas que retienen el calor','2 flores + 1 esencia','Con funda de algodón: $200'],cost:1},
  {id:'cosmetiquera',n:'Cosmetiquera',p:null,range:'$80–90',soon:1,img:'cosmetiquera',b:['Loneta con cierre y parche de moño','Varios tamaños y diseños']}
 ];
@@ -377,7 +381,8 @@ function current(){
  const app=!!x.app&&document.querySelector('[name=app]:checked').value==='1';
  return {pid:x.id,q,app,emb:!!x.emb&&$('fEmb').checked,patch:(x.patch||app)?$('fPatch').value:'',
   fl:x.cost?[...document.querySelectorAll('[name=flor]:checked')].map(i=>i.value):[],
-  esen:x.cost?document.querySelector('[name=esen]:checked').value:'',funda:!!x.cost&&$('fFunda').checked};
+  esen:x.cost?document.querySelector('[name=esen]:checked').value:'',funda:!!x.cost&&$('fFunda').checked,
+  mat:x.mat?document.querySelector('[name=mat]:checked').value:'',hilo:(x.emb&&$('fEmb').checked)?$('fHilo').value.trim():''};
 }
 function unitOf(l,groupQ){
  const x=prodOf(l.pid);let u=x.p;
@@ -387,16 +392,17 @@ function unitOf(l,groupQ){
 function groupQ(list,l){return list.filter(o=>o.pid===l.pid&&!o.app).reduce((a,o)=>a+o.q,0)}
 function desc(l){
  const x=prodOf(l.pid),pn=(T.find(t=>t[0]===l.patch)||[])[1],d=[];
+ if(l.mat)d.push('material: '+l.mat);
  if(x.app)d.push(l.app?'con aplicación':'simple');
  if(x.patch||l.app)d.push('parche: '+(pn||'por elegir'));
  if(x.cost){d.push('flores: '+(l.fl.join(' y ')||'por elegir'));d.push('esencia: '+l.esen);d.push(l.funda?'con funda':'sin funda')}
- if(l.emb)d.push('con bordado (se cotiza)');
+ if(l.emb)d.push('con bordado'+(l.hilo?': '+l.hilo:'')+' (se cotiza)');
  return d.join(' · ');
 }
 function calc(){
  const x=prodOf($('fProd').value),l=current();
  $('gPatch').classList.toggle('hide',!(x.patch||l.app));
- $('gApp').classList.toggle('hide',!x.app);$('gEmb').classList.toggle('hide',!x.emb);$('gCost').classList.toggle('hide',!x.cost);
+ $('gApp').classList.toggle('hide',!x.app);$('gMat').classList.toggle('hide',!x.mat);$('gHilo').classList.toggle('hide',!(x.emb&&$('fEmb').checked));$('gEmb').classList.toggle('hide',!x.emb);$('gCost').classList.toggle('hide',!x.cost);
  $('tierHint').textContent=x.tiers&&!l.app?'Precio por volumen: '+x.tiers.slice().reverse().map(([m,v])=>`${m}+ piezas ${fmt(v)} c/u`).join(' · ')+'. Se suma con las piezas iguales de tu pedido.':'';
  const u=unitOf(l,groupQ(cart.concat(l),l));
  $('unit').textContent=`Este producto: ${l.q} × ${fmt(u)} = ${fmt(u*l.q)}`;
