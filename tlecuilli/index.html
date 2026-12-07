@@ -256,6 +256,7 @@ footer{padding-bottom:100px!important}
     <div class="oc stitch"><h3>Navidad e intercambios</h3><p>Monederos y costalitos listos para regalar, ideales para el intercambio.</p></div>
     <div class="oc stitch"><h3>14 de febrero</h3><p>Monedero con parche especial más costalito con lavanda: un apapacho para tu persona favorita.</p></div>
     <div class="oc stitch"><h3>Día de las Madres</h3><p>Costalito terapéutico con funda de algodón y la mezcla de flores que ella prefiera.</p></div>
+    <div class="oc stitch"><h3>Kit para días difíciles</h3><p>Chocolate, té o tisana, saquito terapéutico, cosmetiquera, taza y un fanzine para tratarte con cariño. Desde $520.</p></div>
     <div class="oc stitch"><h3>Cumpleaños y graduaciones</h3><p>Estuche enrollable, cosmetiquera o monedero personalizado con su diseño favorito.</p></div>
   </div>
   <div class="cbtn"><a class="btn" href="https://wa.me/522211891074?text=Hola%2C%20Tlecuilli.%20Quiero%20armar%20un%20regalo%20para%20una%20fecha%20especial.">Armar un regalo</a></div>
@@ -308,6 +309,9 @@ footer{padding-bottom:100px!important}
       <div id="gApp" class="hide"><span class="lbl">Tipo de bolsa</span><div class="opts">
         <label><input type="radio" name="app" value="0" checked>Simple</label>
         <label><input type="radio" name="app" value="1">Con aplicación (parche)</label></div></div>
+      <div id="gKit" class="hide"><span class="lbl">Bolsa del kit</span><div class="opts">
+        <label><input type="radio" name="kitb" value="loneta" checked>Loneta Tlecuilli ($520)</label>
+        <label><input type="radio" name="kitb" value="yute">Yute ($650)</label></div></div>
       <div id="gMat" class="hide"><span class="lbl">Material</span><div class="opts">
         <label><input type="radio" name="mat" value="loneta" checked>Loneta</label>
         <label><input type="radio" name="mat" value="manta">Manta</label></div></div>
@@ -360,13 +364,15 @@ const P=[
  {id:'botella',n:'Bolsa para botella',p:35,img:'bolsa-botella',b:['Elige material: loneta o manta','10 piezas o más: $28 c/u','Bordado en el color de hilo que prefieras (se cotiza)'],tiers:[[10,28]],emb:1,mat:1},
  {id:'jareta',n:'Bolsa con jareta',p:null,range:'6×8 a 38×38 cm',soon:1,img:'bolsas-jareta',b:['Medidas: 6×8, 10×10, 15×15, 15×20, 20×25, 25×30 y 38×38 cm','En loneta o manta, con bordado personalizado','Ideal para regalos, recuerdos y empaques']},
  {id:'costalito',n:'Costalito terapéutico',p:120,img:'costalito',b:['Semillas que retienen el calor','2 flores + 1 esencia','Con funda de algodón: $200'],cost:1},
- {id:'cosmetiquera',n:'Cosmetiquera',p:80,img:'cosmetiquera',b:['Loneta con cierre','Parche de moño u otro a elegir'],patch:1}
+ {id:'cosmetiquera',n:'Cosmetiquera',p:80,img:'cosmetiquera',b:['Loneta con cierre','Parche de moño u otro a elegir'],patch:1},
+ {id:'kit',n:'Kit para días difíciles',p:520,from:520,img:'kit',b:['Chocolate artesanal (2 bolitas)','Bolsitas de té o tisana de mezcla de hierbas','Saquito terapéutico y cosmetiquera','Taza y fanzine sobre una mejor relación con el cuerpo','En bolsa de loneta Tlecuilli: $520 · en bolsa de yute: $650','Imagen ilustrativa; el contenido real puede variar'],kit:1},
+ {id:'maceta',n:'Maceta de barro sin pintar',p:35,b:['Barro natural, lista para que la decores','Ideal para pintar en casa o en un taller']}
 ];
 const T=[['capibara','Capibara con café'],['rana-detalle','Rana en taza con lavanda'],['hongos-luna','Hongos y fases lunares'],['polilla','Polilla'],['colibri','Colibrí'],['mariposa','Mariposa lila'],['luna-tarot','La Luna (tarot)'],['tlaloc','Tláloc'],['terrario','Terrario con conejo'],['pulpo','Pulpo'],['ovnis','Ovnis arcoíris'],['foco','Foco con hongos'],['hongos-color','Hongos de colores'],['cristales','Frasco de cristales'],['perritos','Frasco de perritos'],['casete','Casete Good Vibes'],['lentejuelas','Óvalo de lentejuelas'],['todo-bien','Everything is fine'],['ganso','Ganso']];
 const $=id=>document.getElementById(id);
 const fmt=n=>'$'+n.toLocaleString('es-MX');
 const ph='<span>Foto<br>próximamente</span>';
-$('prodGrid').innerHTML=P.map(x=>`<article class="prod stitch"><div class="ph${x.img2?' two':''}">${x.img?`<img src="img/${x.img}.jpg" alt="${x.n}${x.img2?' con aplicación de parches':''}" loading="lazy">`:ph}${x.img2?`<img src="img/${x.img2}.jpg" alt="${x.n} simple" loading="lazy">`:''}</div><h3>${x.n}${x.soon?'<span class="soon">Próximamente</span>':''}</h3><div class="price">${x.p?(x.id==='bolsa'?'desde ':'')+fmt(x.id==='bolsa'?35:x.p):'<span class="psoon">Precio próximamente</span>'}</div><ul>${x.b.map(i=>`<li>${i}</li>`).join('')}</ul>${x.soon?`<a class="btn wa" href="https://wa.me/522211891074?text=${encodeURIComponent('Hola, Tlecuilli. Quiero información de: '+x.n.toLowerCase()+'.')}">Pregunta por WhatsApp</a>`:`<a class="btn" href="#pedido" data-pick="${x.id}">Pedir</a>`}</article>`).join('');
+$('prodGrid').innerHTML=P.map(x=>`<article class="prod stitch"><div class="ph${x.img2?' two':''}">${x.img?`<img src="img/${x.img}.jpg" alt="${x.n}${x.img2?' con aplicación de parches':''}" loading="lazy">`:ph}${x.img2?`<img src="img/${x.img2}.jpg" alt="${x.n} simple" loading="lazy">`:''}</div><h3>${x.n}${x.soon?'<span class="soon">Próximamente</span>':''}</h3><div class="price">${x.p?(x.id==='bolsa'?'desde '+fmt(35):x.from?'desde '+fmt(x.from):fmt(x.p)):'<span class="psoon">Precio próximamente</span>'}</div><ul>${x.b.map(i=>`<li>${i}</li>`).join('')}</ul>${x.soon?`<a class="btn wa" href="https://wa.me/522211891074?text=${encodeURIComponent('Hola, Tlecuilli. Quiero información de: '+x.n.toLowerCase()+'.')}">Pregunta por WhatsApp</a>`:`<a class="btn" href="#pedido" data-pick="${x.id}">Pedir</a>`}</article>`).join('');
 $('pGrid').innerHTML=T.map(([k,n])=>`<button class="patch" type="button" data-p="${k}" aria-pressed="false"><img src="img/${k}.jpg" alt="Parche bordado: ${n}" loading="lazy">${n}</button>`).join('');
 const sel=P.filter(x=>!x.soon);
 $('fProd').innerHTML=sel.map(x=>`<option value="${x.id}">${x.n}</option>`).join('');
@@ -382,16 +388,18 @@ function current(){
  return {pid:x.id,q,app,emb:!!x.emb&&$('fEmb').checked,patch:(x.patch||app)?$('fPatch').value:'',
   fl:x.cost?[...document.querySelectorAll('[name=flor]:checked')].map(i=>i.value):[],
   esen:x.cost?document.querySelector('[name=esen]:checked').value:'',funda:!!x.cost&&$('fFunda').checked,
-  mat:x.mat?document.querySelector('[name=mat]:checked').value:'',hilo:(x.emb&&$('fEmb').checked)?$('fHilo').value.trim():''};
+  mat:x.mat?document.querySelector('[name=mat]:checked').value:'',hilo:(x.emb&&$('fEmb').checked)?$('fHilo').value.trim():'',
+  kitb:x.kit?document.querySelector('[name=kitb]:checked').value:''};
 }
 function unitOf(l,groupQ){
  const x=prodOf(l.pid);let u=x.p;
  if(l.app)u=x.app;else if(x.tiers){for(const[m,v]of x.tiers)if(groupQ>=m){u=v;break}}
- if(x.cost&&l.funda)u=200;return u;
+ if(x.cost&&l.funda)u=200;if(x.kit)u=l.kitb==='yute'?650:520;return u;
 }
 function groupQ(list,l){return list.filter(o=>o.pid===l.pid&&!o.app).reduce((a,o)=>a+o.q,0)}
 function desc(l){
  const x=prodOf(l.pid),pn=(T.find(t=>t[0]===l.patch)||[])[1],d=[];
+ if(x.kit)d.push(l.kitb==='yute'?'bolsa de yute':'bolsa de loneta Tlecuilli');
  if(l.mat)d.push('material: '+l.mat);
  if(x.app)d.push(l.app?'con aplicación':'simple');
  if(x.patch||l.app)d.push('parche: '+(pn||'por elegir'));
@@ -402,7 +410,7 @@ function desc(l){
 function calc(){
  const x=prodOf($('fProd').value),l=current();
  $('gPatch').classList.toggle('hide',!(x.patch||l.app));
- $('gApp').classList.toggle('hide',!x.app);$('gMat').classList.toggle('hide',!x.mat);$('gHilo').classList.toggle('hide',!(x.emb&&$('fEmb').checked));$('gEmb').classList.toggle('hide',!x.emb);$('gCost').classList.toggle('hide',!x.cost);
+ $('gApp').classList.toggle('hide',!x.app);$('gMat').classList.toggle('hide',!x.mat);$('gKit').classList.toggle('hide',!x.kit);$('gHilo').classList.toggle('hide',!(x.emb&&$('fEmb').checked));$('gEmb').classList.toggle('hide',!x.emb);$('gCost').classList.toggle('hide',!x.cost);
  $('tierHint').textContent=x.tiers&&!l.app?'Precio por volumen: '+x.tiers.slice().reverse().map(([m,v])=>`${m}+ piezas ${fmt(v)} c/u`).join(' · ')+'. Se suma con las piezas iguales de tu pedido.':'';
  const u=unitOf(l,groupQ(cart.concat(l),l));
  $('unit').textContent=`Este producto: ${l.q} × ${fmt(u)} = ${fmt(u*l.q)}`;
