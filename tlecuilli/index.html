@@ -256,7 +256,7 @@ footer{padding-bottom:100px!important}
     <div class="oc stitch"><h3>Navidad e intercambios</h3><p>Monederos y costalitos listos para regalar, ideales para el intercambio.</p></div>
     <div class="oc stitch"><h3>14 de febrero</h3><p>Monedero con parche especial más costalito con lavanda: un apapacho para tu persona favorita.</p></div>
     <div class="oc stitch"><h3>Día de las Madres</h3><p>Costalito terapéutico con funda de algodón y la mezcla de flores que ella prefiera.</p></div>
-    <div class="oc stitch"><h3>Kit para días difíciles</h3><p>Chocolate, té o tisana, saquito terapéutico, cosmetiquera, taza y un fanzine para tratarte con cariño. Desde $520.</p></div>
+    <div class="oc stitch"><h3>Kit para días difíciles</h3><p>Chocolate, té o tisana, saquito terapéutico, cosmetiquera, taza y un fanzine para tratarte con cariño. Desde $460.</p></div>
     <div class="oc stitch"><h3>Cumpleaños y graduaciones</h3><p>Estuche enrollable, cosmetiquera o monedero personalizado con su diseño favorito.</p></div>
   </div>
   <div class="cbtn"><a class="btn" href="https://wa.me/522211891074?text=Hola%2C%20Tlecuilli.%20Quiero%20armar%20un%20regalo%20para%20una%20fecha%20especial.">Armar un regalo</a></div>
@@ -310,8 +310,8 @@ footer{padding-bottom:100px!important}
         <label><input type="radio" name="app" value="0" checked>Simple</label>
         <label><input type="radio" name="app" value="1">Con aplicación (parche)</label></div></div>
       <div id="gKit" class="hide"><span class="lbl">Bolsa del kit</span><div class="opts">
-        <label><input type="radio" name="kitb" value="loneta" checked>Loneta Tlecuilli ($520)</label>
-        <label><input type="radio" name="kitb" value="yute">Yute ($650)</label></div></div>
+        <label><input type="radio" name="kitb" value="loneta" checked>Loneta Tlecuilli ($460)</label>
+        <label><input type="radio" name="kitb" value="yute">Yute ($600)</label></div></div>
       <div id="gMat" class="hide"><span class="lbl">Material</span><div class="opts">
         <label><input type="radio" name="mat" value="loneta" checked>Loneta</label>
         <label><input type="radio" name="mat" value="manta">Manta</label></div></div>
@@ -365,7 +365,7 @@ const P=[
  {id:'jareta',n:'Bolsa con jareta',p:null,range:'6×8 a 38×38 cm',soon:1,img:'bolsas-jareta',b:['Medidas: 6×8, 10×10, 15×15, 15×20, 20×25, 25×30 y 38×38 cm','En loneta o manta, con bordado personalizado','Ideal para regalos, recuerdos y empaques']},
  {id:'costalito',n:'Costalito terapéutico',p:120,img:'costalito',b:['Semillas que retienen el calor','2 flores + 1 esencia','Con funda de algodón: $200'],cost:1},
  {id:'cosmetiquera',n:'Cosmetiquera',p:80,img:'cosmetiquera',b:['Loneta con cierre','Parche de moño u otro a elegir'],patch:1},
- {id:'kit',n:'Kit para días difíciles',p:520,from:520,img:'kit',b:['Chocolate artesanal (2 bolitas)','Bolsitas de té o tisana de mezcla de hierbas','Saquito terapéutico y cosmetiquera','Taza y fanzine sobre una mejor relación con el cuerpo','En bolsa de loneta Tlecuilli: $520 · en bolsa de yute: $650','Imagen ilustrativa; el contenido real puede variar'],kit:1},
+ {id:'kit',n:'Kit para días difíciles',p:460,from:460,img:'kit',b:['Chocolate artesanal (2 bolitas)','Bolsitas de té o tisana de mezcla de hierbas','Saquito terapéutico y cosmetiquera','Taza y fanzine sobre una mejor relación con el cuerpo','En bolsa de loneta Tlecuilli: $460 · en bolsa de yute: $600','Imagen ilustrativa; el contenido real puede variar'],kit:1},
  {id:'maceta',n:'Maceta de barro sin pintar',p:35,b:['Barro natural, lista para que la decores','Ideal para pintar en casa o en un taller']}
 ];
 const T=[['capibara','Capibara con café'],['rana-detalle','Rana en taza con lavanda'],['hongos-luna','Hongos y fases lunares'],['polilla','Polilla'],['colibri','Colibrí'],['mariposa','Mariposa lila'],['luna-tarot','La Luna (tarot)'],['tlaloc','Tláloc'],['terrario','Terrario con conejo'],['pulpo','Pulpo'],['ovnis','Ovnis arcoíris'],['foco','Foco con hongos'],['hongos-color','Hongos de colores'],['cristales','Frasco de cristales'],['perritos','Frasco de perritos'],['casete','Casete Good Vibes'],['lentejuelas','Óvalo de lentejuelas'],['todo-bien','Everything is fine'],['ganso','Ganso']];
@@ -394,7 +394,7 @@ function current(){
 function unitOf(l,groupQ){
  const x=prodOf(l.pid);let u=x.p;
  if(l.app)u=x.app;else if(x.tiers){for(const[m,v]of x.tiers)if(groupQ>=m){u=v;break}}
- if(x.cost&&l.funda)u=200;if(x.kit)u=l.kitb==='yute'?650:520;return u;
+ if(x.cost&&l.funda)u=200;if(x.kit)u=l.kitb==='yute'?600:460;return u;
 }
 function groupQ(list,l){return list.filter(o=>o.pid===l.pid&&!o.app).reduce((a,o)=>a+o.q,0)}
 function desc(l){
