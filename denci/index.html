@@ -118,6 +118,19 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
 .photo .frame{transform:translateZ(0)}
 .glare{position:relative}
 .glare::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.28),transparent 55%);mix-blend-mode:soft-light;opacity:.9}
+/* Promociones */
+.promos{display:grid;grid-template-columns:auto auto;justify-content:center;gap:clamp(32px,6vw,80px);align-items:start}
+.pr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;max-width:440px}
+.pr h3{font-size:22px}
+.pr p{color:var(--soft);font-size:15px}
+.pr .when{display:inline-block;background:var(--tint);color:var(--accent);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px}
+.phone{width:min(300px,72vw);aspect-ratio:9/16;border-radius:42px;border:10px solid #0b1522;background:#0b1522;overflow:hidden;position:relative}
+.phone::before{content:"";position:absolute;top:8px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:999px;background:#0b1522;z-index:2}
+.phone video{width:100%;height:100%;object-fit:cover;display:block;border-radius:32px}
+.phone.tilt{box-shadow:0 40px 70px -20px rgba(1,31,55,.6),0 12px 24px -10px rgba(1,31,55,.4)}
+.flyer{width:min(430px,86vw);aspect-ratio:4/5;border-radius:24px;overflow:hidden}
+.flyer img{width:100%;height:100%;object-fit:cover}
+.flyer.tilt{box-shadow:0 40px 70px -20px rgba(1,31,55,.55),0 12px 24px -10px rgba(1,31,55,.35)}
 /* Paquete infantil */
 .kids{background:var(--tint)}
 .kids .wrap{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
@@ -177,6 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
  .grid,.quotes{grid-template-columns:1fr 1fr}
  .links{display:none}
  .gal{grid-template-columns:1fr 1fr}
+ .promos{grid-template-columns:1fr;justify-items:center}
  .gal figure.big{grid-row:auto;aspect-ratio:4/5}
 }
 @media(max-width:600px){
@@ -206,6 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <nav class="links" aria-label="Principal">
    <a href="#visita">Visítanos</a>
    <a href="#servicios">Servicios</a>
+   <a href="#promociones">Promociones</a>
    <a href="#consultorio">Consultorio</a>
    <a href="#ninos">Niños</a>
    <a href="#opiniones">Opiniones</a>
@@ -263,6 +278,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap">
    <div class="head"><h2>Servicios</h2><p>Atención para niños y adultos: desde la limpieza de rutina hasta la ortodoncia y la rehabilitación completa de tu sonrisa.</p></div>
    <div class="grid" id="serv"></div>
+  </div>
+ </section>
+
+ <section class="band" id="promociones" style="padding-top:0">
+  <div class="wrap">
+   <div class="head"><h2>Promociones</h2><p>Aprovecha nuestros paquetes del mes. Escríbenos por WhatsApp para apartar tu cita.</p></div>
+   <div class="promos">
+    <article class="pr">
+     <div class="phone tilt glare" data-max="12"><video src="img/promo-navidad.mp4" poster="img/promo-navidad.webp" autoplay muted loop playsinline preload="metadata" aria-label="Video del paquete Sonríe esta Navidad: revisión general, limpieza dental y blanqueamiento dental por $1,299, antes $2,300"></video></div>
+     <span class="when">Del 10 de diciembre al 17 de enero</span>
+     <h3>Paquete Sonríe esta Navidad</h3>
+     <p>Revisión general, limpieza dental y blanqueamiento dental. <b style="color:var(--ink)">$1,299</b> <s>$2,300</s></p>
+     <a class="btn pri" href="http://wa.link/1k2wi5" target="_blank" rel="noopener">Quiero el paquete</a>
+    </article>
+    <article class="pr">
+     <div class="flyer tilt glare" data-max="10"><img src="img/promo-ortodoncia.webp" alt="Promoción: tratamiento de ortodoncia desde $4,500 más limpieza dental de regalo" width="1080" height="1350" loading="lazy"></div>
+     <span class="when">Promoción vigente</span>
+     <h3>Ortodoncia desde $4,500</h3>
+     <p>Inicia tu tratamiento de ortodoncia y llévate una limpieza dental de regalo.</p>
+     <a class="btn pri" href="http://wa.link/1k2wi5" target="_blank" rel="noopener">Agendar valoración</a>
+    </article>
+   </div>
   </div>
  </section>
 
@@ -379,6 +416,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   ['Todo el personal es muy amable y muy profesional, te explican muy bien el tratamiento que necesitas y le generan confianza a los niños.','Judith G.']
  ];
  document.getElementById('quotes').innerHTML=q.map(([b,c])=>`<figure class="q"><span class="stars" aria-label="5 estrellas">★★★★★</span><blockquote>“${b}”</blockquote><cite>${c} · Opinión en Google</cite></figure>`).join('');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true})}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const T=[...document.querySelectorAll('.tilt')];
   const set=(el,rx,ry,gx,gy)=>{el.style.setProperty('--rx',rx+'deg');el.style.setProperty('--ry',ry+'deg');const g=el.classList.contains('glare')?el:el.querySelector('.glare');if(g){g.style.setProperty('--gx',gx+'%');g.style.setProperty('--gy',gy+'%')}};
