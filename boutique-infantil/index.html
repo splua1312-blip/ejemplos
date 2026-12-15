@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique Encanto · Ejemplo de página para boutique infantil</title>
+<meta name="description" content="Boutique de ceremonias y alta costura infantil en Puebla. Vestidos a la medida para primera comunión, bautizo y presentación. Atención con cita previa.">
+<meta property="og:title" content="Boutique Encanto · Ejemplo de página web">
+<meta property="og:description" content="Vestidos de ceremonia hechos a la medida. Agenda tu cita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF7F2; --blush:#F1DEDA; --rose:#C98C86; --wine:#4A2A2C; --gold:#A9824B;
+  --ink:#2B2224; --muted:#6E5F61; --line:#E6D6D2;
+  --r:14px; --pad:clamp(20px,5vw,72px); --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--wine);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.1;color:var(--wine)}
+h1{font-size:clamp(40px,5vw,68px)}
+h2{font-size:clamp(34px,4.2vw,54px);margin-bottom:14px}
+h3{font-size:26px}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px;display:block}
+.lead{font-size:19px;color:var(--muted);max-width:560px}
+
+/* aviso de prototipo */
+.proto{background:var(--wine);color:#F6E9E6;font-size:13px;text-align:center;padding:8px 16px}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font:500 16px Jost,sans-serif;text-decoration:none;border:1.5px solid var(--wine);cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.btn-primary{background:var(--wine);color:#fff}
+.btn-primary:hover{background:#5d3639}
+.btn-ghost{background:transparent;color:var(--wine)}
+.btn-ghost:hover{background:var(--wine);color:#fff}
+.btn:active{transform:scale(.97)}
+.link{text-decoration:none;font-weight:500;color:var(--wine);background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1.5px no-repeat;transition:background-size .25s}
+.link:hover{background-size:100% 1.5px}
+
+/* encabezado */
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--wine);font-weight:600;letter-spacing:.02em}
+.brand small{font-size:10.5px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-top:4px}
+.menu{display:flex;gap:30px;align-items:center;list-style:none}
+.menu a:not(.btn){font-size:15px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--wine);margin:5px auto}
+
+/* marcos de foto provisionales */
+.photo{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(150deg,#F6E7E3,#E9CFC9 60%,#DDB9B2)}
+.photo .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#8A5E5A;font-size:14px;text-align:center;padding:16px;transition:transform .5s}
+.photo .ph svg{width:46px;height:46px;opacity:.75}
+a:hover .photo .ph,.photo:hover .ph{transform:scale(1.03)}
+
+/* hero */
+.hero{min-height:calc(100svh - 108px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:40px;padding-bottom:56px}
+.hero p.lead{margin:22px 0 32px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero .photo{height:min(72svh,640px)}
+.facts{display:flex;gap:22px 28px;margin-top:34px;flex-wrap:nowrap;font-size:15px;color:var(--muted)}
+.facts strong{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--wine);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .hero>*{animation:rise .8s ease both}.hero>*:nth-child(2){animation-delay:.12s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+section{padding:clamp(72px,10vw,120px) 0}
+.band{background:var(--blush)}
+
+/* visítanos: momento tipográfico */
+.visit{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:end}
+.address{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,5.4vw,72px);line-height:1.02;color:var(--wine)}
+.address em{color:var(--gold)}
+.info{list-style:none;display:grid;gap:18px}
+.info li{display:flex;gap:14px;align-items:flex-start}
+.info svg{width:22px;height:22px;flex:none;margin-top:3px;color:var(--gold)}
+.info span small{display:block;color:var(--muted);font-size:14px}
+
+/* ocasiones */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.grid5{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.card{grid-column:span 2;text-decoration:none;background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:nth-child(4),.card:nth-child(5){grid-column:span 3}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(74,42,44,.45)}
+.card .photo{border-radius:0;aspect-ratio:4/3}
+.card:nth-child(4) .photo,.card:nth-child(5) .photo{aspect-ratio:16/8}
+.card .body{padding:22px 24px 24px}
+.card p{color:var(--muted);font-size:15.5px;margin:6px 0 14px}
+
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:1px solid var(--rose)}
+.step{padding:30px 26px 0 0;counter-increment:s}
+.step::before{content:"0" counter(s);font-family:"Cormorant Garamond",serif;font-size:56px;color:var(--rose);line-height:1;display:block;margin-bottom:14px}
+.step p{color:var(--muted);font-size:15.5px;margin-top:8px}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center;margin-top:64px}
+.split .photo{aspect-ratio:5/4}
+
+/* galería */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:16px;grid-auto-flow:dense}
+.gallery .photo:nth-child(1){grid-row:span 2}
+.gallery .photo:nth-child(4),.gallery .photo:nth-child(7){grid-column:span 2}
+
+/* agenda */
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,4vw,40px);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--wine)}
+input,select,textarea{font:16px Jost,sans-serif;padding:12px 14px;border:1px solid #D9C6C1;border-radius:10px;background:var(--ivory);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.note{font-size:13.5px;color:var(--muted)}
+
+/* pie */
+footer{background:var(--wine);color:#EADBD8;padding:64px 0 96px;font-size:15px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer .brand b{color:#fff}
+footer h4{font:500 13px Jost;letter-spacing:.16em;text-transform:uppercase;color:#D9B98A;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.credit{border-top:1px solid rgba(255,255,255,.15);margin-top:44px;padding-top:20px;font-size:13px;color:#C9B2AE}
+
+/* barra fija móvil */
+.mbar{display:none}
+
+@media (max-width:960px){
+  .hero,.visit,.book,.split{grid-template-columns:1fr}
+  .hero{min-height:auto}
+  .hero .photo{height:52svh}
+  .grid5{grid-template-columns:1fr 1fr}
+  .card,.card:nth-child(4),.card:nth-child(5){grid-column:span 1}
+  .card:nth-child(5){grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr;row-gap:30px}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .menu{position:fixed;inset:72px 0 0;background:var(--ivory);flex-direction:column;justify-content:center;gap:28px;font-size:22px;display:none}
+  .menu.open{display:flex}
+  .menu a:not(.btn){font-size:24px;font-family:"Cormorant Garamond",serif}
+  .burger{display:block}
+  .actions .btn{width:100%}
+  .facts{flex-wrap:wrap}
+  .grid5{grid-template-columns:1fr}
+  .card,.card:nth-child(5){grid-column:span 1}
+  .card:nth-child(4) .photo,.card:nth-child(5) .photo{aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  form .btn{width:100%}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,242,.96);border-top:1px solid var(--line)}
+  .mbar .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="proto">Página de ejemplo · Negocio ficticio · Hecha por Negocio Inteligente Puebla · <a href="../" style="color:#fff">Ver más ejemplos</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dress" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 6h12l-2 8 4 6-2 4 10 18H8l10-18-2-4 4-6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<header>
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="brand" href="#inicio" aria-label="Boutique Encanto, inicio"><b>Boutique Encanto</b><small>Boutique de ceremonias</small></a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a class="link" href="#ocasiones">Ocasiones</a></li>
+      <li><a class="link" href="#proceso">Proceso</a></li>
+      <li><a class="link" href="#visitanos">Visítanos</a></li>
+      <li><a class="btn btn-primary" href="#agendar">Agendar cita</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenido">
+  <!-- HERO -->
+  <div class="wrap hero" id="inicio">
+    <div>
+      <span class="eyebrow">Alta costura infantil · Puebla</span>
+      <h1>Vestidos de ceremonia hechos a la medida de tu pequeña</h1>
+      <p class="lead">Diseñamos y confeccionamos cada vestido para su primera comunión, bautizo o presentación. Te atendemos con cita previa en Puebla.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#agendar"><svg width="18" height="18"><use href="#i-cal"/></svg>Agendar cita</a>
+        <a class="btn btn-ghost" href="#ocasiones">Ver ocasiones</a>
+      </div>
+      <div class="facts">
+        <div><strong>A la medida</strong>Diseño personalizado</div>
+        <div><strong>Con cita</strong>Atención sin prisas</div>
+        <div><strong>Taller propio</strong>Hecho en Puebla</div>
+      </div>
+    </div>
+    <div class="photo" role="img" aria-label="Espacio para fotografía principal: vestido de ceremonia de la boutique">
+      <div class="ph"><svg><use href="#i-dress"/></svg>Fotografía principal<br>Vestido de ceremonia</div>
+    </div>
+  </div>
+
+  <!-- VISÍTANOS -->
+  <section class="band" id="visitanos" aria-labelledby="t-visit">
+    <div class="wrap visit">
+      <div>
+        <span class="eyebrow" id="t-visit">Visítanos con cita</span>
+        <p class="address">Avenida del<br>Encanto <em>100</em>,<br>Puebla, Pue.</p>
+      </div>
+      <ul class="info">
+        <li><svg><use href="#i-pin"/></svg><span>Avenida del Encanto 100, Puebla, Pue.<small>Dirección de ejemplo</small><a class="link" href="#visitanos">Cómo llegar</a></span></li>
+        <li><svg><use href="#i-cal"/></svg><span>Atención únicamente con cita previa<small>El horario se confirma al agendar</small></span></li>
+        <li><svg><use href="#i-phone"/></svg><span>222 000 0000<small>Teléfono de ejemplo</small></span></li>
+        <li><svg><use href="#i-mail"/></svg><span>hola@boutiqueencanto.mx<small>Correo de ejemplo</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- OCASIONES -->
+  <section id="ocasiones" aria-labelledby="t-oc">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Colecciones</span><h2 id="t-oc">Un vestido para cada ceremonia</h2></div>
+        <p class="lead" style="max-width:420px">Elige la ocasión y cotiza directamente por WhatsApp.</p>
+      </div>
+      <div class="grid5">
+        <a class="card" href="#agendar" data-ocasion="Primera comunión">
+          <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto: vestido de primera comunión</div></div>
+          <div class="body"><h3>Primera comunión</h3><p>Encajes, pedrería y tocado a juego para su gran día.</p><span class="link">Cotizar vestido</span></div>
+        </a>
+        <a class="card" href="#agendar" data-ocasion="Bautizo">
+          <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto: ropón de bautizo</div></div>
+          <div class="body"><h3>Bautizo</h3><p>Ropones y vestidos suaves pensados para bebés y niñas pequeñas.</p><span class="link">Cotizar vestido</span></div>
+        </a>
+        <a class="card" href="#agendar" data-ocasion="Presentación">
+          <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto: vestido de presentación</div></div>
+          <div class="body"><h3>Presentación</h3><p>Diseños delicados para presentar a tu pequeña en el templo.</p><span class="link">Cotizar vestido</span></div>
+        </a>
+        <a class="card" href="#agendar" data-ocasion="Pajecitas y damitas">
+          <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto: pajecitas y damitas</div></div>
+          <div class="body"><h3>Pajecitas y damitas</h3><p>Coordinamos colores y estilos con el resto de la boda.</p><span class="link">Cotizar vestido</span></div>
+        </a>
+        <a class="card" href="#agendar" data-ocasion="Fiesta o evento especial">
+          <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto: vestido de fiesta</div></div>
+          <div class="body"><h3>Fiestas y eventos</h3><p>Cumpleaños, sesiones de fotos y cualquier día especial.</p><span class="link">Cotizar vestido</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="band" id="proceso" aria-labelledby="t-pr">
+    <div class="wrap">
+      <span class="eyebrow">Así trabajamos</span>
+      <h2 id="t-pr">De la idea al gran día</h2>
+      <div class="steps" style="margin-top:36px">
+        <div class="step"><h3>Agenda tu cita</h3><p>Escríbenos por WhatsApp y elige el día de tu visita.</p></div>
+        <div class="step"><h3>Diseñamos juntas</h3><p>Escogemos telas, encajes y detalles con tu pequeña.</p></div>
+        <div class="step"><h3>Confección artesanal</h3><p>Nuestro taller trabaja el vestido con sus medidas.</p></div>
+        <div class="step"><h3>Prueba y entrega</h3><p>Ajustamos los últimos detalles antes de la ceremonia.</p></div>
+      </div>
+      <div class="split">
+        <div class="photo" role="img" aria-label="Espacio para fotografía del taller"><div class="ph"><svg><use href="#i-dress"/></svg>Foto: nuestro taller</div></div>
+        <div>
+          <h3 style="font-size:34px">Cada detalle se puede personalizar</h3>
+          <p class="lead" style="margin:14px 0 26px">Color, encaje, largo, mangas y tocado: diseñamos el vestido desde cero para que sea único.</p>
+          <a class="btn btn-ghost" href="#agendar">Agendar cita de diseño</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" aria-labelledby="t-ga">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Galería</span><h2 id="t-ga">Princesas que vistieron con nosotros</h2></div>
+        <a class="link" href="#galeria">Ver más en Instagram</a>
+      </div>
+      <div class="gallery">
+        <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto de clienta</div></div>
+        <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto de detalle</div></div>
+        <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto de tocado</div></div>
+        <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto de la boutique</div></div>
+        <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto de clienta</div></div>
+        <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto de encaje</div></div>
+        <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto de entrega</div></div>
+        <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto de clienta</div></div>
+        <div class="photo"><div class="ph"><svg><use href="#i-dress"/></svg>Foto de detalle</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDAR -->
+  <section class="band" id="agendar" aria-labelledby="t-ag">
+    <div class="wrap book">
+      <div>
+        <span class="eyebrow">Cita previa</span>
+        <h2 id="t-ag">Agenda tu cita</h2>
+        <p class="lead" style="margin-top:8px">Cuéntanos sobre la ceremonia y te respondemos por WhatsApp para confirmar día y hora.</p>
+        <ul class="info" style="margin-top:32px">
+          <li><svg><use href="#i-wa"/></svg><span>Respuesta por WhatsApp<small>Al enviar se abre la conversación con tu mensaje listo</small></span></li>
+          <li><svg><use href="#i-pin"/></svg><span>Puebla, Pue.<small>Avenida del Encanto 100</small></span></li>
+        </ul>
+      </div>
+      <form id="cita" novalidate>
+        <div class="row">
+          <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+          <label>Ocasión
+            <select name="ocasion" id="ocasion">
+              <option>Primera comunión</option><option>Bautizo</option><option>Presentación</option>
+              <option>Pajecitas y damitas</option><option>Fiesta o evento especial</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Fecha del evento<input type="date" name="fecha"></label>
+          <label>Edad de la niña<input name="edad" inputmode="numeric" placeholder="Ej. 8 años"></label>
+        </div>
+        <label>¿Qué te gustaría? (opcional)<textarea name="mensaje" placeholder="Colores, estilo o una idea que tengas en mente"></textarea></label>
+        <button class="btn btn-primary" type="submit"><svg width="18" height="18"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+        <p class="note">Tus datos solo se usan para agendar tu cita.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#inicio"><b>Boutique Encanto</b><small>Boutique de ceremonias</small></a>
+        <p style="margin-top:16px;max-width:340px">Vestidos de ceremonia y alta costura infantil en Puebla. Atención con cita previa.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li>222 000 0000</li>
+          <li>hola@boutiqueencanto.mx</li>
+          <li>Avenida del Encanto 100, Puebla, Pue.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="#inicio">Instagram</a></li>
+          <li><a href="#inicio">Facebook</a></li>
+          <li><a href="#inicio">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="credit">Negocio ficticio, creado como ejemplo · Sitio diseñado por <a href="https://splua1312-blip.github.io/santiago-cortes/" style="text-decoration:underline">Negocio Inteligente Puebla</a></p>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-primary" href="#agendar"><svg width="18" height="18"><use href="#i-wa"/></svg>Agendar cita</a></div>
+
+<script>
+const WA = "522229549368";
+const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+}));
+document.querySelectorAll('[data-ocasion]').forEach(c => c.addEventListener('click', () => {
+  document.getElementById('ocasion').value = c.dataset.ocasion;
+}));
+document.getElementById('cita').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const nombre = (f.get('nombre') || '').trim();
+  if (!nombre) { e.target.nombre.focus(); return; }
+  let t = `Vi el ejemplo de página para boutique infantil. Mensaje de prueba: hola, soy ${nombre}. Me gustaría agendar una cita para un vestido de ${f.get('ocasion').toLowerCase()}.`;
+  if (f.get('fecha')) t += ` La fecha del evento es el ${f.get('fecha').split('-').reverse().join('/')}.`;
+  if (f.get('edad')) t += ` Edad de la niña: ${f.get('edad')}.`;
+  if (f.get('mensaje')) t += ` ${f.get('mensaje')}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
