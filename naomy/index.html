@@ -66,9 +66,9 @@ nav .btn{min-height:44px;padding:0 18px}
 <section class="hero" id="inicio"><div class="w">
 <div>
 <h1>Ropa americana <em>de mayoreo</em> para tu negocio</h1>
-<p>¿Quieres emprender o ya tienes una tienda y buscas proveedor? En Naomy Avicar surtimos ropa americana para dama, caballero e infantil, además de accesorios. Nueva con etiqueta y de uso seleccionada, a precio de mayoreo.</p>
+<p>¿Quieres emprender o ya tienes una tienda y buscas proveedor? En Naomy Avicar surtimos ropa americana para dama, caballero, niños y niñas. Tres calidades a precio de mayoreo, desde 100 piezas.</p>
 <div class="acts"><a class="btn" href="#contacto">Cotizar por WhatsApp</a><a class="btn o" href="#ropa">Ver qué ofrecemos</a></div>
-<ul class="tags" aria-label="Lo que ofrecemos"><li>Dama</li><li>Caballero</li><li>Infantil</li><li>Accesorios</li><li>Envíos a toda la República</li></ul>
+<ul class="tags" aria-label="Lo que ofrecemos"><li>Dama</li><li>Caballero</li><li>Niños y niñas</li><li>Pedido mínimo 100 piezas</li><li>Envíos a toda la República</li></ul>
 </div>
 <div class="art" role="img" aria-label="Ilustración de una bodega con percheros de ropa planchada y cajas listas para envío">
 <svg viewBox="0 0 600 600" aria-hidden="true">
@@ -128,8 +128,9 @@ nav .btn{min-height:44px;padding:0 18px}
 <style>
 .ropa .w{display:grid;gap:36px}
 .ropa .head{max-width:40em}.ropa .head p{color:var(--soft);font-size:18px}
-.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.k{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);transition:transform .2s}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr;transition:transform .2s}
+.k .pic{aspect-ratio:16/9}.k .pic svg{width:34%!important}
 .k:hover{transform:translateY(-2px)}
 .k .pic{display:grid;place-items:center;background:var(--blue);overflow:hidden}
 .k .pic svg{width:70%;transition:transform .3s}.k:hover .pic svg{transform:scale(1.03)}
@@ -143,14 +144,16 @@ nav .btn{min-height:44px;padding:0 18px}
 @media(max-width:520px){.k{grid-template-columns:1fr}.k .pic{aspect-ratio:16/9}.k .pic svg{width:40%}}
 </style>
 <section class="ropa" id="ropa"><div class="w">
-<div class="head"><h2>La ropa</h2><p>Ropa para dama, caballero e infantil, y accesorios. Marcas americanas como Carter’s, OshKosh, Old Navy, GAP, Tommy Hilfiger y Levi’s, revisadas y listas para vender. Manejamos dos calidades.</p></div>
+<div class="head"><h2>La ropa</h2><p>Ropa de todo tipo para dama, caballero, niños y niñas. Marcas americanas como Carter’s, OshKosh, Old Navy, GAP, Tommy Hilfiger y Levi’s, revisadas y listas para vender. Manejamos tres calidades y el pedido mínimo es de 100 piezas.</p></div>
 <div class="cal">
 <article class="k"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 22l28-8 28 8 12 26-14 6v36H24V54l-14-6z" fill="#fff4f6"/><rect x="58" y="30" width="16" height="22" rx="2" fill="#d9ad45"/><circle cx="66" cy="34" r="2" fill="#5c1a3d"/><path d="M66 32q-8-10-16-14" stroke="#d9ad45" stroke-width="2" fill="none"/></svg></div>
-<div class="tx"><h3>Nueva con etiqueta</h3><p>Prendas sin estrenar, con su etiqueta original.</p><ul><li>Para quien busca vender como nuevo</li><li>Ideal para tienda o boutique</li></ul></div></article>
+<div class="tx"><h3>Calidad 1 · Nueva</h3><p>Prendas sin estrenar, con su etiqueta original.</p><ul><li>Para vender como nuevo</li><li>Ideal para tienda o boutique</li></ul></div></article>
 <article class="k"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 22l28-8 28 8 12 26-14 6v36H24V54l-14-6z" fill="#e88ca5"/><path d="M50 12v6" stroke="#fff4f6" stroke-width="3"/><path d="M38 12q12-8 24 0" stroke="#fff4f6" stroke-width="3" fill="none"/><path d="M36 50l8 8 18-18" stroke="#d9ad45" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="tx"><h3>De uso seleccionada</h3><p>Ropa revisada una por una, en buen estado y planchada.</p><ul><li>Mejor margen de ganancia</li><li>Ideal para bazar, tianguis o venta en línea</li></ul></div></article>
+<div class="tx"><h3>Calidad 2 · Seminueva</h3><p>Ropa usada en perfectas condiciones, revisada y planchada.</p><ul><li>Mejor margen de ganancia</li><li>Ideal para bazar o venta en línea</li></ul></div></article>
+<article class="k"><div class="pic"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 22l28-8 28 8 12 26-14 6v36H24V54l-14-6z" fill="#d9ad45"/><path d="M50 12v6" stroke="#fff4f6" stroke-width="3"/><path d="M38 12q12-8 24 0" stroke="#fff4f6" stroke-width="3" fill="none"/><path d="M36 50l8 8 18-18" stroke="#d9ad45" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="tx"><h3>Calidad 3 · Económica</h3><p>Ropa de menor calidad al precio más accesible.</p><ul><li>Para precios bajos y alta rotación</li><li>Ideal para tianguis y remates</li></ul></div></article>
 </div>
-<div class="kid"><div><h3>Ropa infantil a precio de mayoreo</h3><p>Nuestra especialidad. Ropa para bebés y niños, una de las categorías que más rápido se vende.</p></div><a class="btn" href="#contacto">Cotizar ropa infantil</a></div>
+<div class="kid"><div><h3>Ropa infantil a precio de mayoreo</h3><p>Nuestra especialidad. Ropa para niños y niñas, una de las categorías que más rápido se vende.</p></div><a class="btn" href="#contacto">Cotizar ropa infantil</a></div>
 </div></section>
 
 <style>
@@ -181,10 +184,10 @@ nav .btn{min-height:44px;padding:0 18px}
 <section class="pedido" id="pedido"><div class="w">
 <div><h2>Cómo hacer tu pedido</h2><p style="color:var(--soft);font-size:18px">Te atendemos de forma personal por WhatsApp: te explicamos precios, cantidades y lo que hay disponible.</p><a class="btn" href="#contacto" style="margin-top:12px">Cotizar por WhatsApp</a></div>
 <ol class="steps">
-<li><b>1</b><div><h3>Escríbenos</h3><p>Dinos qué tipo de ropa buscas, la calidad y para qué tipo de negocio.</p></div></li>
+<li><b>1</b><div><h3>Escríbenos</h3><p>Dinos qué tipo de ropa buscas, la calidad y cuántas piezas necesitas. El pedido mínimo es de 100 piezas.</p></div></li>
 <li><b>2</b><div><h3>Recibe tu cotización</h3><p>Te damos precio según tu pedido y te mostramos fotos de la mercancía disponible.</p></div></li>
-<li><b>3</b><div><h3>Confirma con tu depósito</h3><p>Apartas tu pedido con depósito o transferencia y te enviamos tu comprobante.</p></div></li>
-<li><b>4</b><div><h3>Recoge o recibe</h3><p>Recoge en nuestra bodega, recibe entrega en Puebla o te enviamos a cualquier parte de la República.</p></div></li>
+<li><b>3</b><div><h3>Paga tu pedido</h3><p>El pedido se paga completo antes del envío, por depósito o transferencia. El costo de envío se cotiza aparte.</p></div></li>
+<li><b>4</b><div><h3>Recoge o recibe</h3><p>Entrega en Puebla o envío a toda la República por DHL, Estafeta o FedEx, en 3 a 5 días hábiles.</p></div></li>
 </ol>
 </div></section>
 
@@ -235,7 +238,7 @@ nav .btn{min-height:44px;padding:0 18px}
 @media(max-width:860px){.sur .w{grid-template-columns:1fr}}
 </style>
 <section class="sur" id="envios"><div class="w">
-<div><h2>Envíos a toda la República</h2><p>Surtimos negocios en todo México, con atención especial al sur del país. Si vendes en Oaxaca, Veracruz o Tabasco, somos tu proveedor de ropa americana más cercano.</p><a class="btn o" href="#contacto">Cotizar mi envío</a></div>
+<div><h2>Envíos a toda la República</h2><p>Surtimos negocios en todo México, con atención especial al sur del país. Si vendes en Oaxaca, Veracruz o Tabasco, somos tu proveedor de ropa americana más cercano.</p><p style="font-size:16px">Enviamos por DHL, Estafeta y FedEx. Entrega en 3 a 5 días hábiles; el envío se cotiza aparte y el pedido se paga completo antes de enviarlo.</p><a class="btn o" href="#contacto">Cotizar mi envío</a></div>
 <div><div class="st">Puebla<span>Entregas</span></div><div class="st">Oaxaca<span>Enfoque sur</span></div><div class="st">Veracruz<span>Enfoque sur</span></div><div class="st">Tabasco<span>Enfoque sur</span></div><div class="st">Resto del país<span>Envíos</span></div></div>
 </div></section>
 
@@ -249,7 +252,7 @@ nav .btn{min-height:44px;padding:0 18px}
 </style>
 <section class="cta" id="contacto"><div class="w">
 <h2>Surte tu negocio con Naomy Avicar</h2>
-<p>Escríbenos por WhatsApp y te atendemos personalmente con precios de mayoreo según tu pedido.</p>
+<p>Escríbenos por WhatsApp y te atendemos personalmente. Pedido mínimo de 100 piezas.</p>
 <div class="row">
 <a class="btn" href="https://wa.me/522211101776" aria-label="Cotizar con Naomy Avicar por WhatsApp">WhatsApp: 221 110 1776</a>
 <a class="btn o" href="https://whatsapp.com/channel/0029Vb8ffP6JENy3YVUHb029">Canal de WhatsApp</a>
