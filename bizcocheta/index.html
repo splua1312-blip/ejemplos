@@ -99,7 +99,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 .cl h3{font-size:20px;line-height:1.2;font-weight:800}.cl p{color:var(--suave);font-size:16px}.cl p b{color:var(--texto);font-weight:800}
 .ag{min-width:106px;min-height:44px;border-radius:12px;border:2px solid var(--rosa);background:#fff;color:var(--rosa);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer;transition:background .18s,color .18s}
 .ag:hover{background:#FCE6EE}.ag[aria-pressed=true]{background:var(--rosa);color:#fff}
-.fue{opacity:.55}.fue .ag{display:none}
+.fue{opacity:.6}.fue .ag{display:none}
 .tray{position:fixed;inset:auto 0 0;z-index:25;background:var(--choco);color:#fff;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s;padding-bottom:env(safe-area-inset-bottom,0px)}
 .tray.on{transform:none;visibility:visible}
 .tray .in{display:flex;align-items:center;gap:14px 28px;padding-block:14px}
@@ -223,38 +223,37 @@ footer .marca img{height:84px}footer a{min-height:44px;display:inline-flex;align
 
 <script>
 {
-/* CLASES DEL MES. Para agregar una, copia una línea y cambia: día, nombre, horario, precio (null = por confirmar) y tipo. */
+/* CLASES DEL MES. Para agregar una, copia una línea y cambia: día, nombre, horario, precio (null = por confirmar) y tipo. Si se llena, agrega ,'lleno' al final. */
 const ANIO=2027, MES=1, NOMBRE_MES='enero', WA='522223445488', PAQUETE=2100;
 const CLASES=[
-[3,'Rosca de Reyes','10:00 a 2:00',700,'Panadería'],
+[3,'Rosca de Reyes','10:00 a 2:00',700,'Panadería','lleno'],
 [4,'Rosca de Reyes','10:00 a 2:00',700,'Panadería'],
 [13,'Galletas decoradas','10:00 a 2:00',550,'Galletas y postres'],
 [15,'Cookie tarts','10:00 a 2:00',650,'Galletas y postres'],
-[16,'Sushi','10:00 a 2:00',650,'Sushi'],
-[17,'Conchas Valentín','10:00 a 2:00',550,'Panadería'],
+[16,'Sushi','10:00 a 2:00',650,'Sushi y tamales'],
+[17,'Tamales','10:00 a 2:00',null,'Sushi y tamales'],
 [18,'Cupcakes','10:00 a 2:00',600,'Galletas y postres'],
 [20,'Conchas Valentín','10:00 a 2:00',550,'Panadería'],
 [21,'Cake box','10:00 a 3:00',600,'Pasteles'],
 [22,'Brownies','10:00 a 2:00',700,'Galletas y postres'],
 [23,'Pastel Red Velvet','10:00 a 2:00',700,'Pasteles'],
-[24,'Entremet corazón','10:00 a 2:00',700,'Pasteles'],
-[25,'Sushi','10:00 a 2:00',650,'Sushi'],
+[24,'Tartas de sabores','10:00 a 2:00',650,'Galletas y postres'],
+[25,'Tamales','10:00 a 2:00',null,'Sushi y tamales'],
 [27,'Pastel Matilda','4:00 a 8:00',550,'Pasteles'],
-[28,'Entremet corazón','10:00 a 2:00',700,'Pasteles'],
 [29,'Tartas de sabores','10:00 a 2:00',650,'Galletas y postres'],
 [30,'Masa madre','10:00 a 2:00',null,'Panadería'],
 [31,'Masa madre','10:00 a 2:00',null,'Panadería']
-].map(([d,n,h,p,t])=>({d,n,h,p,t,f:new Date(ANIO,MES-1,d)}));
+].map(([d,n,h,p,t,x])=>({d,n,h,p,t,x,f:new Date(ANIO,MES-1,d)}));
 const $=i=>document.getElementById(i), $$=n=>'$'+n.toLocaleString('es-MX');
 const SEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const hoy=new Date();hoy.setHours(0,0,0,0);
 const pr=c=>c.p?$$(c.p):'Precio por confirmar';
-const prox=CLASES.find(c=>c.f>=hoy);
+const prox=CLASES.find(c=>c.f>=hoy&&!c.x);
 if(prox){const b=document.createElement('b');b.textContent=`${prox.n}, ${SEM[prox.f.getDay()]} ${prox.d} de ${NOMBRE_MES}`;$('proxt').append('Próxima clase',b,`De ${prox.h} · ${pr(prox)}`);$('proxa').href=`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Ary, quiero apartar lugar en ${prox.n}, ${SEM[prox.f.getDay()]} ${prox.d} de ${NOMBRE_MES}, ${prox.h} (${pr(prox)}). ¿Hay lugar?`)}`;$('prox').hidden=false}
 let tipo='Todas';const eleg=new Set();
 const tipos=['Todas',...new Set(CLASES.map(c=>c.t))];
 $('filtros').innerHTML=tipos.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tipo}">${t}</button>`).join('');
-function lista(){$('lista').innerHTML=CLASES.filter(c=>tipo==='Todas'||c.t===tipo).map(c=>`<article class="cl${c.f<hoy?' fue':''}"><div class="dia"><b>${c.d}</b><span>${SEM[c.f.getDay()].slice(0,3)}</span></div><div><h3>${c.n}</h3><p>${c.h} · <b>${pr(c)}</b>${c.f<hoy?' · Ya pasó':''}</p></div><button type="button" class="ag" data-d="${c.d}" aria-pressed="${eleg.has(c.d)}" aria-label="${eleg.has(c.d)?'Quitar':'Agregar'} ${c.n}, ${c.d} de ${NOMBRE_MES}">${eleg.has(c.d)?'Quitar':'Agregar'}</button></article>`).join('')}
+function lista(){$('lista').innerHTML=CLASES.filter(c=>tipo==='Todas'||c.t===tipo).map(c=>`<article class="cl${c.f<hoy||c.x?' fue':''}"><div class="dia"><b>${c.d}</b><span>${SEM[c.f.getDay()].slice(0,3)}</span></div><div><h3>${c.n}</h3><p>${c.h} · <b>${pr(c)}</b>${c.f<hoy?' · Ya pasó':c.x?' · <b>Cupo lleno</b>':''}</p></div><button type="button" class="ag" data-d="${c.d}" aria-pressed="${eleg.has(c.d)}" aria-label="${eleg.has(c.d)?'Quitar':'Agregar'} ${c.n}, ${c.d} de ${NOMBRE_MES}">${eleg.has(c.d)?'Quitar':'Agregar'}</button></article>`).join('')}
 function bandeja(){
  const s=CLASES.filter(c=>eleg.has(c.d)),n=s.length,sum=s.reduce((a,c)=>a+(c.p||0),0),pend=s.some(c=>!c.p);
  /* Las clases de $700 o más no entran en el paquete */
@@ -262,7 +261,7 @@ function bandeja(){
  $('tray').classList.toggle('on',n>0);document.body.style.paddingBottom=n?'120px':'';if(!n)return;
  $('tt').textContent=`${n} ${n===1?'clase':'clases'} · ${pend&&!sum?'precio por confirmar':$$(sum-aho)}`;
  const no=[paq?`${n>4?'Con paquete de 4':'Precio de paquete'}: ahorras ${$$(aho)}`:fuera&&ent.length<4&&n>=4?'Las clases de $700 no entran en el paquete':ent.length<4?`Paquete: 4 clases de hasta $650 por ${$$(PAQUETE)}`:'Pregunta cómo queda con el paquete de 4'];
- if(pend&&sum)no.push('falta el precio de Masa madre');
+ if(pend&&sum)no.push('falta un precio por confirmar');
  $('td').textContent=no.join(' · ');
  const m=`Hola Ary, quiero apartar lugar en:\n${s.map(c=>`- ${c.n}, ${SEM[c.f.getDay()]} ${c.d} de ${NOMBRE_MES}, ${c.h} (${pr(c)})`).join('\n')}\n${paq?`Quiero el paquete de 4 clases de ${$$(PAQUETE)}${n>4?` con ${ent.map(c=>c.n+' '+c.d).join(', ')}, y las demás por separado`:''}.`:ent.length>4?'¿Cómo queda con el paquete de 4 clases?':'¿Hay lugar?'}`;
  $('env').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`}
